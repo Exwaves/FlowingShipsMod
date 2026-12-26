@@ -1,8 +1,8 @@
-# Flowing Shapes · 0.6.3
+# FlowingShipsMod · 0.6.3
 
 [简体中文](README.zh-CN.md) · [Build and verify](BUILD.md) · [Security and privacy](SECURITY.md) · [Source license](LICENSE.md)
 
-This independent snapshot lets players inspect and rebuild the single C# assembly shipped in [Workshop item 3863575528](https://steamcommunity.com/sharedfiles/filedetails/?id=3863575528&l=english). The mod adds a researcher and her water helpers to RimWorld 1.7. Install the playable mod through Steam. This repository is for review and verification.
+This independent snapshot lets players inspect and rebuild the single C# assembly shipped in [Workshop item 3863575528](https://steamcommunity.com/sharedfiles/filedetails/?id=3863575528&l=english). This unofficial, noncommercial fan mod brings Muelsyse, an ecologist from Arknights, and her water helpers to RimWorld 1.7. Install the playable mod through Steam. This repository is for review and verification.
 
 ## Check your copy
 
@@ -25,6 +25,6 @@ You can check a file without executing it. In PowerShell, run `Get-FileHash -Alg
 
 **Scope.** All 39 C# inputs to the release are represented. Private development comments and inactive developer branches are omitted. The [project](Source/Muelsyse.csproj) takes local reference paths and writes to a separate output folder. The XML files are edited review copies. They omit narrative material, descriptions, game text and texture locations, the scenario, backstories and the behavior tree. They are never compiled into the assembly. The manifest describes the unmodified Steam download, so it cannot be used to check those excerpts.
 
-**Rights.** Source available for review under [limited terms](LICENSE.md). This unofficial fan project has no affiliation with the owners of Arknights or RimWorld. Character and game names, identifiers and API references identify the release and its dependencies. The repository does not grant rights in those properties or include game libraries, character artwork, sound, narrative scripts or playable assets.
+**Rights.** Source available for review under [limited terms](LICENSE.md). The original characters, names and setting belong to their respective rights holders. Commercial use is prohibited. This project is independent of Hypergryph, Yostar and Ludeon Studios and has no official endorsement. Character and game names, identifiers and API references identify the release and its dependencies. The repository does not grant rights in those properties or include game libraries, character artwork, sound, narrative scripts or playable assets.
 
 Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.

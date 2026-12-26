@@ -1,8 +1,8 @@
-# Flowing Shapes · 0.6.3
+# FlowingShipsMod · 0.6.3
 
 [English](README.md) · [构建与核验](BUILD.md#简体中文) · [安全与隐私](SECURITY.md#简体中文) · [源码可见许可](LICENSE.md#简体中文)
 
-这里提供[工坊条目 3863575528](https://steamcommunity.com/sharedfiles/filedetails/?id=3863575528&l=schinese) 的独立源码快照，供玩家审阅并复编随模组发行的唯一 C# 程序集。模组为 RimWorld 1.7 添加了一位研究员和她的流形助手。游玩请使用 Steam 工坊版。
+这里提供[工坊条目 3863575528](https://steamcommunity.com/sharedfiles/filedetails/?id=3863575528&l=schinese) 的独立源码快照，供玩家审阅并复编随模组发行的唯一 C# 程序集。这是基于《明日方舟》角色缪尔赛思创作的非官方同人模组，为 RimWorld 1.7 添加了这位生态学家和她的流形助手。游玩请使用 Steam 工坊版。
 
 ## 如何核对下载文件
 
@@ -25,6 +25,6 @@
 
 **仓库范围**　保留构建发行版所需的 39 个 C# 源文件，清除了内部开发注释及未启用的开发分支。[工程文件](Source/Muelsyse.csproj)从命令行接收依赖路径，构建结果写入独立目录。XML 仅为审阅摘录，省略了剧情、描述、原版文字、贴图位置、剧本、背景故事及行为树，不参与 DLL 编译。清单对应 Steam 下载原件，不能用于校验这些摘录。
 
-**权利说明**　原创部分依[源码可见许可](LICENSE.md#简体中文)供审阅。本作是非官方同人项目，与《明日方舟》和 RimWorld 的权利方无隶属或官方合作关系。保留名称、程序标识和接口引用，用于识别发行文件及依赖。仓库不授予相关第三方权利，不附带游戏程序集、人物美术、音效、剧情脚本或可游玩素材。
+**权利说明**　原创部分依[源码可见许可](LICENSE.md#简体中文)供审阅。本作仅供非商业用途，禁止商用。原作角色、名称和设定的权利归各自权利人所有。项目与鹰角网络、悠星及 Ludeon Studios 无隶属或官方合作关系，未经官方背书。保留名称、程序标识和接口引用，用于识别发行文件及依赖。仓库不授予相关第三方权利，不附带游戏程序集、人物美术、音效、剧情脚本或可游玩素材。
 
 Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.
