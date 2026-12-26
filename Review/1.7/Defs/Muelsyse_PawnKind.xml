@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <PawnKindDef ParentName="BasePlayerPawnKind">
+    <defName>Muelsyse</defName>
+    <label>Muelsyse</label>
+    <race>Muelsyse</race>
+    <defaultFactionDef>PlayerColony</defaultFactionDef>
+    <fixedGender>Female</fixedGender>
+    <chemicalAddictionChance>0</chemicalAddictionChance>
+    <humanPregnancyChance>0</humanPregnancyChance>
+    <initialResistanceRange>13~21</initialResistanceRange>
+    <minGenerationAge>24</minGenerationAge>
+    <maxGenerationAge>32</maxGenerationAge>
+    <forcedHairColor>(1, 1, 1)</forcedHairColor>
+    <fixedChildBackstories>
+      <li>Muelsyse_Childhood</li>
+    </fixedChildBackstories>
+    <fixedAdultBackstories>
+      <li>Muelsyse_Adulthood</li>
+    </fixedAdultBackstories>
+    <forcedTraits>
+      <TooSmart>0</TooSmart>
+      <Kind>0</Kind>
+      <Muelsyse_AsWater>0</Muelsyse_AsWater>
+    </forcedTraits>
+    <apparelRequired>
+      <li>Muelsyse_Cloth</li>
+    </apparelRequired>
+    <forceNormalGearQuality>false</forceNormalGearQuality>
+    <specificApparelRequirements>
+      <li>
+        <apparelDef>Muelsyse_Cloth</apparelDef>
+        <quality>Excellent</quality>
+      </li>
+    </specificApparelRequirements>
+  </PawnKindDef>
+</Defs>

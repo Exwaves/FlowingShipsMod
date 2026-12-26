@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Muelsyse_ReflowNoTarget>Muelsyse is not on this map.</Muelsyse_ReflowNoTarget>
+  <Muelsyse_ReflowNoWounds>Muelsyse has no wounds to heal.</Muelsyse_ReflowNoWounds>
+  <Muelsyse_ReflowUnavailable>This flowing shape cannot act right now.</Muelsyse_ReflowUnavailable>
+  <Muelsyse_CopyPreview>Copy preview · {0}</Muelsyse_CopyPreview>
+  <Muelsyse_CopyChanges>{0} higher    ·    {1} lower</Muelsyse_CopyChanges>
+  <Muelsyse_CopyUnchanged>No change to skill levels</Muelsyse_CopyUnchanged>
+  <Muelsyse_CopyTopChanges>Top changes shown. All skills are replaced.</Muelsyse_CopyTopChanges>
+  <Muelsyse_CopyOverwrites>All skills are replaced. XP progress resets.</Muelsyse_CopyOverwrites>
+  <Muelsyse_SettingsTitle>Muelsyse</Muelsyse_SettingsTitle>
+  <Muelsyse_SettingsReminders>Reminders and previews</Muelsyse_SettingsReminders>
+  <Muelsyse_SettingsWater>Warn when water is running low</Muelsyse_SettingsWater>
+  <Muelsyse_SettingsWaterDesc>Show one message at {0} water or below while water is draining. The warning resets at {1} water.</Muelsyse_SettingsWaterDesc>
+  <Muelsyse_SettingsStaff>Show a lost staff alert when Muelsyse recovers</Muelsyse_SettingsStaff>
+  <Muelsyse_SettingsStaffDesc>Left-click to locate the staff she dropped when downed. Right-click to dismiss this alert. The staff's forbidden status is preserved.</Muelsyse_SettingsStaffDesc>
+  <Muelsyse_SettingsCopyPreview>Preview skill changes when using Copy</Muelsyse_SettingsCopyPreview>
+  <Muelsyse_SettingsCopyPreviewDesc>Green shows skill gains and red shows losses. Turning off the preview leaves the effect and cooldown unchanged.</Muelsyse_SettingsCopyPreviewDesc>
+  <Muelsyse_StaffAlert>Muelsyse's lost staff</Muelsyse_StaffAlert>
+  <Muelsyse_StaffAlertDesc>Muelsyse is back on her feet. She dropped {0} when she went down. It is still on the ground.</Muelsyse_StaffAlertDesc>
+  <Muelsyse_StaffForbidden>This staff is forbidden. Allow it if you want it retrieved.</Muelsyse_StaffForbidden>
+  <Muelsyse_StaffLocate>Left-click to locate the staff. Right-click to dismiss this alert.</Muelsyse_StaffLocate>
+  <Muelsyse_HydroNet>Net change  {0} per day</Muelsyse_HydroNet>
+  <Muelsyse_HydroSource>Water source  {0}</Muelsyse_HydroSource>
+  <Muelsyse_SourceRain>Rain</Muelsyse_SourceRain>
+  <Muelsyse_SourceSwim>Swimming</Muelsyse_SourceSwim>
+  <Muelsyse_SourceWalk>Walking on water</Muelsyse_SourceWalk>
+  <Muelsyse_SourceNone>None</Muelsyse_SourceNone>
+  <Muelsyse_SourceBoth>{0} + {1}</Muelsyse_SourceBoth>
+  <Muelsyse_HydroUntilDry>Time until empty  {0}</Muelsyse_HydroUntilDry>
+  <Muelsyse_HydroUntilFull>Time until full  {0}</Muelsyse_HydroUntilFull>
+  <Muelsyse_HydroFull>Water reserve full</Muelsyse_HydroFull>
+  <Muelsyse_HydroHours>about {0} h</Muelsyse_HydroHours>
+  <Muelsyse_HydroDays>about {0} days</Muelsyse_HydroDays>
+  <Muelsyse_HydroUnderHour>less than 1 h</Muelsyse_HydroUnderHour>
+  <Muelsyse_HydroWhenDry>At zero water, movement speed drops to 30% and mood falls by 20.</Muelsyse_HydroWhenDry>
+  <Muelsyse_HydroSafety>Standing still on water gives no water. Toxic water can still poison her.</Muelsyse_HydroSafety>
+  <Muelsyse_WaterLowMessage>{0} will run out of water in {1}. Walking on clean water, swimming or rain will replenish it.</Muelsyse_WaterLowMessage>
+  <Muelsyse_WaterDryMessage>{0} is out of water. Walking on clean water, swimming or rain will replenish it.</Muelsyse_WaterDryMessage>
+  <Muelsyse_WaterClone_CannotDraftHere>This flowing shape cannot be drafted here. Swarm shapes need Muelsyse on the same map.</Muelsyse_WaterClone_CannotDraftHere>
+  <Muelsyse_WaterClone_CaravanSection>Flowing shapes</Muelsyse_WaterClone_CaravanSection>
+  <Muelsyse_CopySkills_InvalidTarget>Choose a friendly pawn with skills on this map.</Muelsyse_CopySkills_InvalidTarget>
+  <Muelsyse_ElfDescription>An elf with an inherited affinity for water.</Muelsyse_ElfDescription>
+  <Muelsyse_VisitorTitle>A Visitor in the Rain</Muelsyse_VisitorTitle>
+  <Muelsyse_VisitorNoHome>No home settlement is available for her arrival</Muelsyse_VisitorNoHome>
+  <Muelsyse_ResurrectDuplicate>Muelsyse is already alive. You cannot resurrect another Muelsyse. The serum and corpse will be preserved.</Muelsyse_ResurrectDuplicate>
+  <Muelsyse_VisitorAccept>Welcome her in</Muelsyse_VisitorAccept>
+  <Muelsyse_VisitorReject>Politely decline</Muelsyse_VisitorReject>
+  <Muelsyse_VisitorJoined>Muelsyse has joined the colony.</Muelsyse_VisitorJoined>
+  <Muelsyse_VisitorMissing>Could not add the visitor: missing {DEF}, or no usable map.</Muelsyse_VisitorMissing>
+  <Muelsyse_HydroDrain>Loses {0} per day on its own</Muelsyse_HydroDrain>
+  <Muelsyse_HydroRain>Gains {0} per day while it rains</Muelsyse_HydroRain>
+  <Muelsyse_HydroSwim>Gains {0} per day while swimming or walking on water</Muelsyse_HydroSwim>
+  <Muelsyse_HydroEmpty>Out of water: movement speed x0.3, mood -20.</Muelsyse_HydroEmpty>
+  <Muelsyse_WaterClone_DisplayName>flowing shape</Muelsyse_WaterClone_DisplayName>
+  <Muelsyse_Summon_NoGene>Only a pawn with the fluid symbiosis gene can summon a flowing shape.</Muelsyse_Summon_NoGene>
+  <Muelsyse_Summon_NoWater>Not enough water: {0} needed.</Muelsyse_Summon_NoWater>
+  <Muelsyse_Summon_MaxClones>At most {0} flowing shapes can exist at once.</Muelsyse_Summon_MaxClones>
+  <Muelsyse_WaterClone_CannotEquip>Flowing Shapes have no solid body and cannot hold a weapon or tool.</Muelsyse_WaterClone_CannotEquip>
+  <Muelsyse_OwnOutfitOnly>Muelsyse can only wear her own outfit.</Muelsyse_OwnOutfitOnly>
+  <Muelsyse_ExclusiveOutfit>This outfit can only be worn by its intended wearer.</Muelsyse_ExclusiveOutfit>
+  <Muelsyse_ExclusiveStaff>Only Muelsyse can wield the eco-coupling staff.</Muelsyse_ExclusiveStaff>
+  <Muelsyse_EcoStaffUpgraded>{PAWN}'s eco-coupling staff grows with her craft, becoming {STAFF}.</Muelsyse_EcoStaffUpgraded>
+  <Muelsyse_NoWaterClones>There are no flowing shapes to reach.</Muelsyse_NoWaterClones>
+  <Muelsyse_EcoCoupling_Applied>{0} flowing shape(s) linked by the water.</Muelsyse_EcoCoupling_Applied>
+  <Muelsyse_EcoStaff_InjuryLabel>rupture</Muelsyse_EcoStaff_InjuryLabel>
+  <Muelsyse_NonEntropy_Applied>Non-entropy adaptation: {0} flowing shape(s) made whole, {1} enemy(ies) stunned.</Muelsyse_NonEntropy_Applied>
+</LanguageData>

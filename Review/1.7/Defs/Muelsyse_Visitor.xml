@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>Muelsyse_VisitorLetter</defName>
+    <letterClass>Muelsyse.ChoiceLetter_MuelsyseVisitor</letterClass>
+  </LetterDef>
+  <IncidentDef>
+    <defName>Muelsyse_Visitor</defName>
+    <label>Muelsyse visits</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>Muelsyse.IncidentWorker_MuelsyseVisitor</workerClass>
+    <letterDef>Muelsyse_VisitorLetter</letterDef>
+    <baseChance>1</baseChance>
+    <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+  </IncidentDef>
+</Defs>

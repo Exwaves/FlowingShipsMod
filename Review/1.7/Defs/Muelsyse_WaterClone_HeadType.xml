@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>Muelsyse_WaterHead</defName>
+    <graphicPath>MuelsyseWater/Heads/Muelsyse_WaterHead</graphicPath>
+    <gender>Female</gender>
+    <eyeOffsetEastWest>(0.13,0,0.17)</eyeOffsetEastWest>
+  </HeadTypeDef>
+</Defs>

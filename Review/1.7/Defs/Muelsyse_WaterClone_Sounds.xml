@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>Muelsyse_FlowingShapeSummon</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Muelsyse/FlowingShape/WaterGlimmer_Summon</clipPath>
+          </li>
+        </grains>
+        <volumeRange>45</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>Muelsyse_FlowingShapeDeparture</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Muelsyse/FlowingShape/WaterGlimmer_Departure</clipPath>
+          </li>
+        </grains>
+        <volumeRange>42</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>Muelsyse_ReflowRescueCast</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Muelsyse/FlowingShape/ReflowRescue_Crystal</clipPath>
+          </li>
+        </grains>
+        <volumeRange>43</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

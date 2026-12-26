@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Muelsyse</AssemblyName>
+    <RootNamespace>Muelsyse</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>../artifacts/</OutputPath>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <Optimize>true</Optimize>
+    <NoWarn>CS0649;CS0169;CS0414;MSB3277</NoWarn>
+    <DefineConstants>$(DefineConstants);MUELSYSE_WORKSHOP</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldDir)/Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="RimWorld">
+      <HintPath>$(RimWorldDir)/RimWorld.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityStubs">
+      <HintPath>$(RimWorldDir)/UnityStubs.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(HarmonyDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="CheckLocalFiles" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(RimWorldDir)' == '' Or !Exists('$(RimWorldDir)/Assembly-CSharp.dll') Or !Exists('$(RimWorldDir)/RimWorld.dll') Or !Exists('$(RimWorldDir)/UnityStubs.dll')" Text="Specify RimWorldDir as the installed game directory." />
+    <Error Condition="'$(HarmonyDll)' == '' Or !Exists('$(HarmonyDll)')" Text="Specify HarmonyDll as the full path to 0Harmony.dll." />
+  </Target>
+</Project>

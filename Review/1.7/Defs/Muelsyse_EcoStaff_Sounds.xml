@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>Muelsyse_EcoStaffShot</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Muelsyse/EcoStaff/Shot_SoftAfterglow</clipPath>
+          </li>
+        </grains>
+        <volumeRange>46</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>Muelsyse_EcoCouplingCast</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Muelsyse/EcoStaff/EcoCoupling_ClearGlass</clipPath>
+          </li>
+        </grains>
+        <volumeRange>43</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>Muelsyse_NonEntropyAdaptationCast</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Muelsyse/EcoStaff/NonEntropy_RisingSurge</clipPath>
+          </li>
+        </grains>
+        <volumeRange>47</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

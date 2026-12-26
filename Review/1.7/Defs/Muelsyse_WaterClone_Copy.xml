@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>Muelsyse_CopySkillsJob</defName>
+    <driverClass>Muelsyse.MuelsyseJobDriver_CopySkills</driverClass>
+    <reportString>copying skills from TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+  <AbilityDef>
+    <defName>Muelsyse_CopySkills</defName>
+    <label>copy</label>
+    <abilityClass>Muelsyse.MuelsyseAbility_CopySkills</abilityClass>
+    <iconPath>UI/Commands/CopySettings</iconPath>
+    <jobDef>Muelsyse_CopySkillsJob</jobDef>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <targetRequired>true</targetRequired>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Muelsyse.MuelsyseVerb_CopySkills</verbClass>
+      <range>0</range>
+      <targetParams>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+  </AbilityDef>
+</Defs>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AbilityDef>
+    <defName>Muelsyse_SummonWaterClone</defName>
+    <label>summon flowing shape</label>
+    <iconPath>UI/Icons/Muelsyse_Summon</iconPath>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <hostile>false</hostile>
+    <targetRequired>true</targetRequired>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>8.9</range>
+      <warmupTime>1.5</warmupTime>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="Muelsyse.MuelsyseCompProperties_SpawnWaterClone">
+        <pawnKindDef>Muelsyse_WaterClone</pawnKindDef>
+        <waterCost>25</waterCost>
+        <maxClones>1</maxClones>
+        <spawnCount>1</spawnCount>
+        <lifetimeTicks>0</lifetimeTicks>
+      </li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef>
+    <defName>Muelsyse_SummonWaterCloneBurst</defName>
+    <label>summon flowing shape swarm</label>
+    <iconPath>UI/Icons/Muelsyse_SummonSwarm</iconPath>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <cooldownTicksRange>300000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <targetRequired>true</targetRequired>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>8.9</range>
+      <warmupTime>2.5</warmupTime>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="Muelsyse.MuelsyseCompProperties_SpawnWaterClone">
+        <pawnKindDef>Muelsyse_WaterCloneSwarm</pawnKindDef>
+        <waterCost>70</waterCost>
+        <maxClones>4</maxClones>
+        <spawnCount>4</spawnCount>
+        <lifetimeTicks>60000</lifetimeTicks>
+      </li>
+    </comps>
+  </AbilityDef>
+</Defs>

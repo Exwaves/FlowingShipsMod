@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <PawnKindDef>
+    <defName>Muelsyse_WaterClone</defName>
+    <label>flowing shape</label>
+    <race>Muelsyse_WaterClone</race>
+    <fixedGender>Female</fixedGender>
+    <minGenerationAge>24</minGenerationAge>
+    <maxGenerationAge>32</maxGenerationAge>
+    <chemicalAddictionChance>0</chemicalAddictionChance>
+    <humanPregnancyChance>0</humanPregnancyChance>
+    <combatPower>40</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <isFighter>false</isFighter>
+    <destroyGearOnDrop>true</destroyGearOnDrop>
+    <canStrip>false</canStrip>
+    <nakedChance>1</nakedChance>
+    <apparelRequired>
+      <li>Muelsyse_WaterCloth</li>
+    </apparelRequired>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+  <PawnKindDef>
+    <defName>Muelsyse_WaterCloneSwarm</defName>
+    <label>flowing shape</label>
+    <race>Muelsyse_WaterClone</race>
+    <fixedGender>Female</fixedGender>
+    <minGenerationAge>24</minGenerationAge>
+    <maxGenerationAge>32</maxGenerationAge>
+    <chemicalAddictionChance>0</chemicalAddictionChance>
+    <humanPregnancyChance>0</humanPregnancyChance>
+    <combatPower>40</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <isFighter>false</isFighter>
+    <destroyGearOnDrop>true</destroyGearOnDrop>
+    <canStrip>false</canStrip>
+    <nakedChance>1</nakedChance>
+    <apparelRequired>
+      <li>Muelsyse_WaterCloth</li>
+    </apparelRequired>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+</Defs>

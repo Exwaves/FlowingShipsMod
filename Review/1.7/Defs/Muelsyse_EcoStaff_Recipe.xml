@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RecipeDef>
+    <defName>Muelsyse_MakeEcoStaff</defName>
+    <label>make eco-coupling staff</label>
+    <jobString>Making an eco-coupling staff.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <recipeUsers>
+      <li>TableMachining</li>
+    </recipeUsers>
+    <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+    <ingredientValueGetterClass>Muelsyse.EcoStaffIngredientValueGetter</ingredientValueGetterClass>
+    <workerCounterClass>Muelsyse.EcoStaffRecipeCounter</workerCounterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>150</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Silver</li>
+          </thingDefs>
+        </filter>
+        <count>1500</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>MedicineHerbal</li>
+          </thingDefs>
+        </filter>
+        <count>50</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Plasteel</li>
+        <li>Silver</li>
+        <li>MedicineHerbal</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <Muelsyse_EcoStaff>1</Muelsyse_EcoStaff>
+    </products>
+  </RecipeDef>
+</Defs>

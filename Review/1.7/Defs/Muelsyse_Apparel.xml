@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef Name="MuelsyseOutfitBase" ParentName="ApparelBase" Abstract="True">
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Legs</li>
+        <li>Arms</li>
+      </bodyPartGroups>
+      <layers>
+        <li>OnSkin</li>
+      </layers>
+      <tags>
+        <li>Muelsyse</li>
+      </tags>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+    </apparel>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Mass>0.5</Mass>
+      <MarketValue>1500</MarketValue>
+      <ArmorRating_Sharp>0.75</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.55</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.64</ArmorRating_Heat>
+      <Insulation_Cold>85</Insulation_Cold>
+      <Insulation_Heat>20</Insulation_Heat>
+      <WorkToMake>5000</WorkToMake>
+    </statBases>
+    <tradeability>None</tradeability>
+    <smeltable>false</smeltable>
+    <costList>
+      <Gold>50</Gold>
+      <Cloth>80</Cloth>
+    </costList>
+    <recipeMaker>
+      <workSkill>Crafting</workSkill>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <effectWorking>Tailor</effectWorking>
+      <soundWorking>Recipe_Tailor</soundWorking>
+      <unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+      <useIngredientsForColor>false</useIngredientsForColor>
+      <defaultIngredientFilter>
+        <thingDefs>
+          <li>Gold</li>
+          <li>Cloth</li>
+        </thingDefs>
+      </defaultIngredientFilter>
+      <recipeUsers>
+        <li>HandTailoringBench</li>
+        <li>ElectricTailoringBench</li>
+      </recipeUsers>
+    </recipeMaker>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <colorGenerator Class="ColorGenerator_White" />
+  </ThingDef>
+  <ThingDef ParentName="MuelsyseOutfitBase">
+    <defName>Muelsyse_Cloth</defName>
+    <label>Muelsyse outfit</label>
+    <graphicData>
+      </graphicData>
+    <apparel>
+      <wornGraphicPath>Muelsyse/Apparel/Muelsyse_Cloth</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="MuelsyseOutfitBase">
+    <defName>Muelsyse_Cloth_WhiteTeal</defName>
+    <label>pearl and teal dress</label>
+    <graphicData>
+      </graphicData>
+    <apparel>
+      <wornGraphicPath>Muelsyse/Apparel/Muelsyse_Cloth_WhiteTeal</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="MuelsyseOutfitBase">
+    <defName>Muelsyse_Cloth_BlackGold</defName>
+    <label>black and gold gown</label>
+    <graphicData>
+      </graphicData>
+    <apparel>
+      <wornGraphicPath>Muelsyse/Apparel/Muelsyse_Cloth_BlackGold</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+</Defs>

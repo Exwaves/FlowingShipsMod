@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Muelsyse_Dehydration.label>脱水</Muelsyse_Dehydration.label>
+  <Muelsyse_Dehydration.stages.parched.label>干渴</Muelsyse_Dehydration.stages.parched.label>
+  <Muelsyse_WaterCloneLifetime.label>流形残存时间</Muelsyse_WaterCloneLifetime.label>
+  <Muelsyse_EcoSlowTierOne.label>水困</Muelsyse_EcoSlowTierOne.label>
+  <Muelsyse_EcoSlowTierOne.stages.waterlogged.label>灌满水</Muelsyse_EcoSlowTierOne.stages.waterlogged.label>
+  <Muelsyse_EcoSlowTierTwo.label>水困</Muelsyse_EcoSlowTierTwo.label>
+  <Muelsyse_EcoSlowTierTwo.stages.waterlogged.label>浸透</Muelsyse_EcoSlowTierTwo.stages.waterlogged.label>
+  <Muelsyse_EcoSlowTierThree.label>水困</Muelsyse_EcoSlowTierThree.label>
+  <Muelsyse_EcoSlowTierThree.stages.waterlogged.label>深溺</Muelsyse_EcoSlowTierThree.stages.waterlogged.label>
+  <Muelsyse_EcoCoupling.label>生态耦合</Muelsyse_EcoCoupling.label>
+</LanguageData>

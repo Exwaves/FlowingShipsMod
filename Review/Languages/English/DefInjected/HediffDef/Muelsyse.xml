@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Muelsyse_Dehydration.label>dehydration</Muelsyse_Dehydration.label>
+  <Muelsyse_Dehydration.stages.parched.label>parched</Muelsyse_Dehydration.stages.parched.label>
+  <Muelsyse_WaterCloneLifetime.label>flowing shape lifetime</Muelsyse_WaterCloneLifetime.label>
+  <Muelsyse_EcoSlowTierOne.label>slowed by water</Muelsyse_EcoSlowTierOne.label>
+  <Muelsyse_EcoSlowTierOne.stages.waterlogged.label>waterlogged</Muelsyse_EcoSlowTierOne.stages.waterlogged.label>
+  <Muelsyse_EcoSlowTierTwo.label>slowed by water</Muelsyse_EcoSlowTierTwo.label>
+  <Muelsyse_EcoSlowTierTwo.stages.waterlogged.label>soaked</Muelsyse_EcoSlowTierTwo.stages.waterlogged.label>
+  <Muelsyse_EcoSlowTierThree.label>slowed by water</Muelsyse_EcoSlowTierThree.label>
+  <Muelsyse_EcoSlowTierThree.stages.waterlogged.label>drowned</Muelsyse_EcoSlowTierThree.stages.waterlogged.label>
+  <Muelsyse_EcoCoupling.label>eco-coupling</Muelsyse_EcoCoupling.label>
+</LanguageData>

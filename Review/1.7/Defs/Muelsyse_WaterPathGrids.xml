@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <PathGridDef>
+    <defName>Muelsyse_WaterWalker</defName>
+    <workerType>Muelsyse.MuelsyseWaterPathGrid</workerType>
+    <fencePassable>true</fencePassable>
+  </PathGridDef>
+  <PathGridDef>
+    <defName>Muelsyse_WaterWalkerFenceBlocked</defName>
+    <workerType>Muelsyse.MuelsyseWaterPathGrid</workerType>
+    <fencePassable>false</fencePassable>
+  </PathGridDef>
+</Defs>
