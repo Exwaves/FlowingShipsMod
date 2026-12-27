@@ -1,12 +1,14 @@
-# FlowingShipsMod · 0.6.3
+# FlowingShipsMod · 0.6.4
 
 [简体中文](README.zh-CN.md) · [Build and verify](BUILD.md) · [Security and privacy](SECURITY.md) · [Source license](LICENSE.md)
 
 This independent snapshot lets players inspect and rebuild the single C# assembly shipped in [Workshop item 3863575528](https://steamcommunity.com/sharedfiles/filedetails/?id=3863575528&l=english). This unofficial, noncommercial fan mod brings Muelsyse, an ecologist from Arknights, and her water helpers to RimWorld 1.7. Install the playable mod through Steam. This repository is for review and verification.
 
+Newly summoned Flowing Shapes, including swarm members, no longer start with random old injuries. Existing injuries in saved games are unchanged. This update changes XML only. The C# source and DLL are identical to 0.6.3.
+
 ## Check your copy
 
-The 0.6.3 file `1.7/Assemblies/Muelsyse.dll` is 181,248 bytes. Its SHA-256 is
+The 0.6.4 file `1.7/Assemblies/Muelsyse.dll` is 181,248 bytes. Its SHA-256 is
 
 ```text
 78096b5cfac994e1b8e0e6f9e4e588a186e5613ccae7a46b194b659a66b9b5c6
@@ -21,7 +23,7 @@ You can check a file without executing it. In PowerShell, run `Get-FileHash -Alg
 | Which patches run? | [Bootstrap](Source/MuelsyseBootstrap.cs) and the Harmony attributes in [Source](Source/) |
 | What is saved? | [Game state](Source/MuelsyseGameComponent.cs) and [reminders](Source/MuelsyseReminders.cs) |
 | How are story images loaded? | [Local image loader](Source/MuelsyseStory.cs) |
-| What data accompanies the code? | [Selected XML](Review/) and [hashes for all 390 shipped files](Checksums/0.6.3/SHA256SUMS.txt) |
+| What data accompanies the code? | [Selected XML](Review/) and [hashes for all 390 shipped files](Checksums/0.6.4/SHA256SUMS.txt) |
 
 **Scope.** All 39 C# inputs to the release are represented. Private development comments and inactive developer branches are omitted. The [project](Source/Muelsyse.csproj) takes local reference paths and writes to a separate output folder. The XML files are edited review copies. They omit narrative material, descriptions, game text and texture locations, the scenario, backstories and the behavior tree. They are never compiled into the assembly. The manifest describes the unmodified Steam download, so it cannot be used to check those excerpts.
 

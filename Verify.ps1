@@ -1,4 +1,4 @@
-# PowerShell 7. Read-only verification against the 0.6.3 manifests.
+# PowerShell 7. Read-only verification against the 0.6.4 manifests.
 [CmdletBinding(DefaultParameterSetName='Build')]
 param(
     [Parameter(ParameterSetName='Build')]
@@ -14,7 +14,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $mode = $PSCmdlet.ParameterSetName
 $manifest = if ($mode -eq 'References') { 'REFERENCES.txt' } else { 'SHA256SUMS.txt' }
-$lines = Get-Content -LiteralPath (Join-Path $PSScriptRoot "Checksums/0.6.3/$manifest") -Encoding utf8
+$lines = Get-Content -LiteralPath (Join-Path $PSScriptRoot "Checksums/0.6.4/$manifest") -Encoding utf8
 $expected = @{}
 $failures = 0
 foreach ($line in $lines) {
@@ -58,4 +58,4 @@ foreach ($key in $expected.Keys) {
     }
 }
 if ($failures -gt 0) { throw "$failures differences. Check the version and input paths." }
-Write-Output "0.6.3 $mode OK ($($expected.Count) files)"
+Write-Output "0.6.4 $mode OK ($($expected.Count) files)"

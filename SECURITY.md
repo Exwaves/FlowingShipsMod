@@ -1,4 +1,4 @@
-# Security and privacy · 0.6.3
+# Security and privacy · 0.6.4
 
 [简体中文](#简体中文)
 
