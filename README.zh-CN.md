@@ -1,4 +1,4 @@
-# FlowingShipsMod · 0.6.4
+# RimWorld-Muelsyse-Mod · 0.6.4
 
 [English](README.md) · [构建与核验](BUILD.md#简体中文) · [安全与隐私](SECURITY.md#简体中文) · [源码可见许可](LICENSE.md#简体中文)
 

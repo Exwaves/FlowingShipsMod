@@ -8,7 +8,7 @@ Review of this release found no code initiating external network requests, colle
 
 The [verification script](Verify.ps1) reads local files and compares SHA-256 values. Review it and the project before running them. The DLL can also be checked with the operating system's hashing tools. Use an independently trusted copy of the manifest. Someone able to replace both a file and its manifest could make them agree.
 
-For a security concern, [report it privately on GitHub](https://github.com/Exwaves/FlowingShipsMod/security/advisories/new) or contact the repository owner through a trusted private channel. Include the release tag, observed behavior, file hashes and minimal reproduction steps. Redact names, paths, account identifiers and secrets. Do not upload personal saves, full logs, game assemblies or suspected malware.
+For a security concern, [report it privately on GitHub](https://github.com/Exwaves/RimWorld-Muelsyse-Mod/security/advisories/new) or contact the repository owner through a trusted private channel. Include the release tag, observed behavior, file hashes and minimal reproduction steps. Redact names, paths, account identifiers and secrets. Do not upload personal saves, full logs, game assemblies or suspected malware.
 
 ## 简体中文
 
@@ -18,4 +18,4 @@ For a security concern, [report it privately on GitHub](https://github.com/Exwav
 
 [核验脚本](Verify.ps1)读取本地文件并比较 SHA-256。运行前请检查脚本与工程文件。也可使用系统自带工具单独检查 DLL。校验清单应来自独立可信的来源。若文件和清单同时被替换，两者仍可能一致。
 
-发现安全问题时，请[通过 GitHub 私下报告](https://github.com/Exwaves/FlowingShipsMod/security/advisories/new)或通过其他可信的私下渠道联系仓库所有者，并提供版本标签、观察到的行为、文件校验值和最少复现步骤。请隐去姓名、路径、账号标识和密钥，不要上传个人存档、完整日志、游戏程序集或可疑程序。
+发现安全问题时，请[通过 GitHub 私下报告](https://github.com/Exwaves/RimWorld-Muelsyse-Mod/security/advisories/new)或通过其他可信的私下渠道联系仓库所有者，并提供版本标签、观察到的行为、文件校验值和最少复现步骤。请隐去姓名、路径、账号标识和密钥，不要上传个人存档、完整日志、游戏程序集或可疑程序。
