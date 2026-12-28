@@ -16,7 +16,7 @@
     </statBases>
     <race>
       <thinkTreeMain>Muelsyse_WaterCloneMain</thinkTreeMain>
-      <thinkTreeConstant>Muelsyse_WaterCloneConstant</thinkTreeConstant>
+      <thinkTreeConstant>Muelsyse_WaterCloneInterrupts</thinkTreeConstant>
       <intelligence>ToolUser</intelligence>
       <foodType>None</foodType>
       <needsRest>false</needsRest>

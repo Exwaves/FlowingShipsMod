@@ -45,6 +45,11 @@
                 <BodyPart>
                   <bodyPart>Head</bodyPart>
                 </BodyPart>
+                <Posture>
+                  <drawnStanding>true</drawnStanding>
+                  <drawnLaying>true</drawnLaying>
+                  <drawnInBed>false</drawnInBed>
+                </Posture>
               </conditions>
               <offsets>
                 <south>
@@ -73,6 +78,66 @@
                   <drawnLaying>true</drawnLaying>
                   <drawnInBed>false</drawnInBed>
                 </Posture>
+              </conditions>
+              <offsets>
+                <south>
+                  <layerOffset>-0.289</layerOffset>
+                </south>
+                <east>
+                  <layerOffset>-0.289</layerOffset>
+                </east>
+                <north>
+                  <layerOffset>-0.279</layerOffset>
+                </north>
+              </offsets>
+            </li>
+            <li>
+              <name>SleepHair</name>
+              <path>Muelsyse/Hairs/Muelsyse_SleepHair</path>
+              <colorChannel>Hair</colorChannel>
+              <alignWithHead>true</alignWithHead>
+              <inFrontOfBody>true</inFrontOfBody>
+              <conditions>
+                <BodyPart>
+                  <bodyPart>Head</bodyPart>
+                </BodyPart>
+                <Not>
+                  <Posture>
+                    <drawnStanding>true</drawnStanding>
+                    <drawnLaying>true</drawnLaying>
+                    <drawnInBed>false</drawnInBed>
+                  </Posture>
+                </Not>
+              </conditions>
+              <offsets>
+                <south>
+                  <layerOffset>-0.279</layerOffset>
+                </south>
+                <east>
+                  <layerOffset>-0.279</layerOffset>
+                </east>
+                <north>
+                  <layerOffset>-0.289</layerOffset>
+                </north>
+              </offsets>
+            </li>
+            <li>
+              <name>SleepBackHair</name>
+              <path>Muelsyse/BackHairs/Muelsyse_SleepBackHair</path>
+              <colorChannel>Hair</colorChannel>
+              <alignWithHead>true</alignWithHead>
+              <inFrontOfBody>false</inFrontOfBody>
+              <conditions>
+                <BodyPart>
+                  <bodyPart>Head</bodyPart>
+                </BodyPart>
+                <Not>
+                  <Posture>
+                    <drawnStanding>true</drawnStanding>
+                    <drawnLaying>true</drawnLaying>
+                    <drawnInBed>false</drawnInBed>
+                  </Posture>
+                </Not>
               </conditions>
               <offsets>
                 <south>
