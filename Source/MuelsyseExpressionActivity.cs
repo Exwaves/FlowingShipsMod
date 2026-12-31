@@ -4,7 +4,7 @@ namespace Muelsyse
 {
     internal readonly record struct ExpressionSituation(
         string Job, string Toil, SkillDef ActiveSkill, bool Moving, bool Tired,
-        bool Embarrassed, float Mood, int ToilTicks, bool InConversation, int GameTick);
+        bool Embarrassed, float Mood, int ToilTicks, bool InConversation, int ConversationTicks);
 
     internal static class MuelsyseExpressionActivity
     {
@@ -47,7 +47,7 @@ namespace Muelsyse
                             return MuelsyseExpression.Blush;
                         if (lowEnergy)
                             return MuelsyseExpression.Weary;
-                        if (situation.InConversation && situation.GameTick % 32 < 12)
+                        if (situation.InConversation && situation.ConversationTicks % 32 < 12)
                             return MuelsyseExpression.Talk;
                         return situation.Mood >= 0.50f ? MuelsyseExpression.Smile : MuelsyseExpression.Neutral;
                     case "Lovin" when situation.Toil == "MakeNewToils":

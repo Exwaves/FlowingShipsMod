@@ -77,6 +77,17 @@ namespace Muelsyse
         {
         }
 
+        private double expressionTicks;
+        internal int ExpressionTick => (int)expressionTicks;
+
+        public override void GameComponentUpdate()
+        {
+            if (Current.ProgramState != ProgramState.Playing || Find.TickManager.Paused)
+                return;
+
+            expressionTicks += System.Math.Min(3.0, UnityEngine.Time.unscaledDeltaTime * GenTicks.TicksPerRealSecond);
+        }
+
         public override void GameComponentTick()
         {
             if (Find.TickManager.TicksGame % ReconcileInterval == 0)

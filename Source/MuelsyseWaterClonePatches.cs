@@ -64,6 +64,14 @@ namespace Muelsyse
             if (__instance.Spawned)
             {
                 GameComponent_MuelsyseUnique.Observe(__instance);
+
+                if (MuelsyseIdentity.IsMuelsyse(__instance))
+                {
+                    __instance.abilities?.GainAbility(MuelsyseSwimDefOf.Muelsyse_Swim);
+
+                    if (__instance.CurJob is { } job && job.def == MuelsyseSwimDefOf.Muelsyse_Swim.jobDef)
+                        job.swimming = MuelsyseWaterWalking.IsSurfaceWater(__instance.Position, __instance.Map);
+                }
             }
             if (!MuelsyseWaterClone.IsWaterClone(__instance))
             {

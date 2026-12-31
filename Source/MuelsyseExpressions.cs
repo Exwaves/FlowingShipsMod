@@ -37,9 +37,6 @@ namespace Muelsyse
 
     public class CompMuelsyseExpressions : ThingComp
     {
-        private const int BlinkHalfTicks = 3;
-        private const int BlinkClosedTicks = 6;
-        private const int BlinkDuration = 2 * BlinkHalfTicks + BlinkClosedTicks;
         private const int PainTicks = 90;
         private const int FocusTicks = 60;
         private const int ThoughtCheckInterval = 60;
@@ -56,14 +53,16 @@ namespace Muelsyse
         };
 
         private readonly List<Thought> currentThoughts = new();
-        private int nextBlinkTick;
+        internal readonly MuelsyseBlink Blink = new();
         private int painUntil;
         private int focusUntil;
         private int nextThoughtCheck;
         private bool embarrassed;
         private Job lastJob;
         private int lastToilIndex;
+        private GameComponent_MuelsyseUnique visualClock;
         private int toilStarted;
+        private int conversationStarted = -1;
         private Pawn Pawn => (Pawn)parent;
 
         public MuelsyseExpression Current { get; private set; }
@@ -71,6 +70,7 @@ namespace Muelsyse
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
             ResetTransientState();
+            visualClock = Verse.Current.Game.GetComponent<GameComponent_MuelsyseUnique>();
             CompTick();
         }
 
@@ -85,7 +85,13 @@ namespace Muelsyse
             if (!Pawn.Spawned || Pawn.Dead)
                 return;
 
-            SetExpression(AutomaticExpression(GenTicks.TicksGame));
+            int visualTick = visualClock.ExpressionTick;
+            int previousPhase = Blink.Phase;
+
+            var face = AutomaticExpression(GenTicks.TicksGame, visualTick);
+            var displayed = Blink.Advance(face, Pawn.thingIDNumber, visualTick);
+            bool changed = Blink.Motion.Tick(Pawn, face, visualTick, Blink);
+            SetExpression(displayed, changed || previousPhase != Blink.Phase);
         }
 
         public override void PostPostApplyDamage(DamageInfo dinfo, float totalDamageDealt)
@@ -104,34 +110,19 @@ namespace Muelsyse
             }
         }
 
-        private MuelsyseExpression AutomaticExpression(int now)
+        private MuelsyseExpression AutomaticExpression(int now, int visualTick)
         {
             if (!Pawn.Awake())
-                return HoldExpression(MuelsyseExpression.Sleep);
+                return MuelsyseExpression.Sleep;
             if (now < painUntil || Pawn.Downed || Pawn.health.hediffSet.PainTotal >= 0.35f)
-                return HoldExpression(MuelsyseExpression.Pain);
+                return MuelsyseExpression.Pain;
             if (now < focusUntil || WarmingUpStaffOrAbility())
-                return HoldExpression(MuelsyseExpression.Focus);
+                return MuelsyseExpression.Focus;
 
-            MuelsyseExpression activity = ActivityExpression(now);
-            if (activity != MuelsyseExpression.Neutral)
-                return HoldExpression(activity);
-
-            if (nextBlinkTick == 0 || now >= nextBlinkTick + BlinkDuration)
-            {
-
-                uint hash = unchecked((uint)Gen.HashCombineInt(Pawn.thingIDNumber, now));
-                nextBlinkTick = now + 160 + (int)(hash % 151);
-            }
-            int elapsed = now - nextBlinkTick;
-            if (elapsed < 0)
-                return MuelsyseExpression.Neutral;
-            return elapsed >= BlinkHalfTicks && elapsed < BlinkHalfTicks + BlinkClosedTicks
-                ? MuelsyseExpression.BlinkClosed
-                : MuelsyseExpression.BlinkHalf;
+            return ActivityExpression(now, visualTick);
         }
 
-        private MuelsyseExpression ActivityExpression(int now)
+        private MuelsyseExpression ActivityExpression(int now, int visualTick)
         {
             var mood = Pawn.needs?.mood;
             if (now >= nextThoughtCheck)
@@ -158,22 +149,22 @@ namespace Muelsyse
             {
                 lastJob = job;
                 lastToilIndex = toilIndex;
-                toilStarted = now;
+                toilStarted = visualTick;
+                conversationStarted = -1;
             }
             var interactions = Pawn.interactions;
             string jobName = job.def?.defName;
             bool talking = jobName is "SocialRelax" or "StandAndBeSociallyActive"
                 && interactions?.LastInteractionDef?.defName is "Chitchat" or "DeepTalk" or "KindWords"
                 && interactions.InteractedTooRecentlyToInteract();
+            if (!talking)
+                conversationStarted = -1;
+            else if (conversationStarted < 0)
+                conversationStarted = visualTick;
             SkillDef activeSkill = jobName is "Research" or "Mine" ? driver?.ActiveSkill : null;
             return MuelsyseExpressionActivity.Select(new ExpressionSituation(jobName, driver?.CurToilString, activeSkill,
-                Pawn.pather?.MovingNow == true, tired, embarrassed, moodLevel, now - toilStarted, talking, now));
-        }
-
-        private MuelsyseExpression HoldExpression(MuelsyseExpression expression)
-        {
-            nextBlinkTick = 0;
-            return expression;
+                Pawn.pather?.MovingNow == true, tired, embarrassed, moodLevel, visualTick - toilStarted, talking,
+                talking ? visualTick - conversationStarted : 0));
         }
 
         private bool WarmingUpStaffOrAbility()
@@ -191,24 +182,33 @@ namespace Muelsyse
         private void ResetTransientState()
         {
 
-            nextBlinkTick = painUntil = focusUntil = 0;
+            Blink.Motion.Reset();
+            Blink.Reset();
+            painUntil = focusUntil = 0;
             nextThoughtCheck = toilStarted = 0;
+            visualClock = null;
+            conversationStarted = -1;
             lastJob = null;
             lastToilIndex = -1;
             embarrassed = false;
         }
 
-        private void SetExpression(MuelsyseExpression expression)
+        private void SetExpression(MuelsyseExpression expression, bool blinkChanged = false)
         {
-            if (expression == Current)
+            if (expression == Current && !blinkChanged)
                 return;
             Current = expression;
+            Refresh(Pawn);
+        }
 
-            if (Pawn.Drawer?.renderer?.renderTree?.TryGetNodeByTag(PawnRenderNodeTagDefOf.Head, out var node) == true)
+        private static void Refresh(Pawn pawn)
+        {
+
+            if (pawn.Drawer?.renderer?.renderTree?.TryGetNodeByTag(PawnRenderNodeTagDefOf.Head, out var node) == true)
                 node.requestRecache = true;
-            PortraitsCache.SetDirty(Pawn);
+            PortraitsCache.SetDirty(pawn);
 
-            if (GlobalTextureAtlasManager.TryGetPawnFrameSet(Pawn, out PawnTextureAtlasFrameSet frameSet,
+            if (GlobalTextureAtlasManager.TryGetPawnFrameSet(pawn, out PawnTextureAtlasFrameSet frameSet,
                 out _, allowCreatingNew: false))
             {
                 foreach (Rot4 facing in ExpressionFacings)

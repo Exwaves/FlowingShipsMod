@@ -65,4 +65,9 @@
   <Muelsyse_EcoCoupling_Applied>{0} 个流形被水网连起。</Muelsyse_EcoCoupling_Applied>
   <Muelsyse_EcoStaff_InjuryLabel>破裂</Muelsyse_EcoStaff_InjuryLabel>
   <Muelsyse_NonEntropy_Applied>非熵适应：{0} 个流形恢复完整，{1} 个敌人被震晕。</Muelsyse_NonEntropy_Applied>
+  <Muelsyse_SwimUnavailable>缪尔赛思目前无法游泳。</Muelsyse_SwimUnavailable>
+  <Muelsyse_SwimDrafted>请先解除征召。</Muelsyse_SwimDrafted>
+  <Muelsyse_SwimBusy>正在前往水域或游泳。</Muelsyse_SwimBusy>
+  <Muelsyse_SwimFull>水分已满。</Muelsyse_SwimFull>
+  <Muelsyse_SwimNoWater>允许区域内没有安全且可到达的水域。</Muelsyse_SwimNoWater>
 </LanguageData>

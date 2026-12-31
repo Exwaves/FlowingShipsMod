@@ -24,6 +24,8 @@ namespace Muelsyse
                     string prefix = FrameDirectory + "Muelsyse_" + (MuelsyseExpression)i;
                     South[i] = LoadFrame(prefix + "_south", head);
                     East[i] = LoadFrame(prefix + "_east", head);
+                    MuelsyseBlink.Prepare(South[i], (MuelsyseExpression)i, "south");
+                    MuelsyseBlink.Prepare(East[i], (MuelsyseExpression)i, "east");
                 }
             }
 
@@ -45,7 +47,10 @@ namespace Muelsyse
             private static void Postfix(Pawn pawn, Graphic __result)
             {
                 if (MuelsyseIdentity.IsMuelsyse(pawn) && __result?.path == NeutralPath)
+                {
                     FramesByHead.GetValue(__result, head => new Frames(head));
+                    pawn.GetComp<CompMuelsyseExpressions>()?.Blink.Motion.Prepare(__result);
+                }
             }
         }
 
@@ -58,12 +63,13 @@ namespace Muelsyse
                     parms.dead || parms.Statue || parms.rotDrawMode != RotDrawMode.Fresh ||
                     (parms.facing != Rot4.South && !parms.facing.IsHorizontal) ||
                     parms.pawn?.GetComp<CompMuelsyseExpressions>() is not { } expressions ||
-                    expressions.Current == MuelsyseExpression.Neutral ||
+                    (expressions.Current == MuelsyseExpression.Neutral && expressions.Blink.Motion.Current == MuelsyseMotion.Pose.None) ||
                     !FramesByHead.TryGetValue(__result, out var frames))
                     return;
 
                 Graphic[] direction = parms.facing.IsHorizontal ? frames.East : frames.South;
-                __result = direction[(int)expressions.Current] ?? __result;
+                __result = expressions.Blink.Motion.Resolve(parms.facing.IsHorizontal)
+                    ?? expressions.Blink.Resolve(direction[(int)expressions.Current]) ?? __result;
             }
         }
 

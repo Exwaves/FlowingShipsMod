@@ -43,17 +43,78 @@ namespace Muelsyse
                 drawPos += MuelsyseEcoStaffPoseDebug.Offset;
                 return;
             }
-            switch (facing.AsInt)
-            {
-                case 0: drawPos += NorthOffset; break;
-                case 1: drawPos += EastOffset; break;
-                case 2: drawPos += SouthOffset; break;
-                case 3: drawPos += WestOffset; break;
-            }
+            drawPos += GripAdjustment(facing);
             Current = (weapon, facing.AsInt);
         }
 
+        internal static float GripAngle(int facing, ThingDef def) => facing switch
+        {
+            0 => NorthAngleOffset,
+            1 or 3 => SideFacingAngleOffset,
+            _ => def.equippedAngleOffset
+        };
+
+        internal static Vector3 GripAdjustment(Rot4 facing) => facing.AsInt switch
+        {
+            0 => NorthOffset,
+            1 => EastOffset,
+            2 => SouthOffset,
+            3 => WestOffset,
+            _ => Vector3.zero
+        };
+
         private static void Finalizer((Thing Weapon, int Facing) __state) => Current = __state;
+    }
+
+    [HarmonyPatch(typeof(PawnRenderUtility), nameof(PawnRenderUtility.DrawEquipmentAndApparelExtras))]
+    internal static class MuelsyseStaffStandby
+    {
+        [HarmonyPriority(Priority.First)]
+        [HarmonyBefore("com.SYS.rimworld.mod")]
+        private static bool Prefix(Pawn pawn, Vector3 drawPos, Rot4 facing, PawnRenderFlags flags)
+        {
+            if (!pawn.Drafted || pawn.equipment?.Primary is not { } staff ||
+                MuelsyseEcoStaff.TierOf(staff.def) == 0 || !MuelsyseIdentity.IsMuelsyse(pawn) ||
+                MuelsyseEcoStaffPoseDebug.Enabled || !pawn.Spawned || pawn.Dead || pawn.Downed ||
+                (flags & (PawnRenderFlags.Portrait | PawnRenderFlags.Statue)) != 0 ||
+                pawn.CurJob?.def?.neverShowWeapon != false || !PawnRenderUtility.CarryWeaponOpenly(pawn) ||
+                pawn.stances?.curStance is Stance_Busy { neverAimWeapon: false } busy && busy.focusTarg.IsValid)
+                return true;
+
+            if ((flags & PawnRenderFlags.Cache) != 0)
+                return false;
+
+            DrawStaff(staff, drawPos, facing, pawn.ageTracker.CurLifeStage.equipmentDrawDistanceFactor);
+
+            if (pawn.apparel != null)
+            {
+                foreach (var item in pawn.apparel.WornApparel)
+                    item.DrawWornExtras();
+            }
+            return false;
+        }
+
+        private static void DrawStaff(ThingWithComps staff, Vector3 origin, Rot4 facing, float distance)
+        {
+
+            bool west = facing == Rot4.West;
+            Vector3 anchor = facing.AsInt switch
+            {
+                0 => new Vector3(0f, 0f, -0.11f),
+                1 => new Vector3(0.22f, 0f, -0.22f),
+                3 => new Vector3(-0.22f, 0f, -0.22f),
+                _ => new Vector3(0f, 0f, -0.22f)
+            };
+            Vector3 center = origin + Patch_PawnRenderUtility_DrawCarriedWeapon.GripAdjustment(facing)
+                + anchor * distance;
+
+            float offset = Patch_PawnRenderUtility_DrawCarriedWeapon.GripAngle(facing.AsInt, staff.def);
+            float angle = (53f + offset) * (west ? -1f : 1f);
+            var graphic = staff.Graphic;
+            var scale = new Vector3(graphic.drawSize.x, 0f, graphic.drawSize.y);
+            var matrix = Matrix4x4.TRS(center, Quaternion.AngleAxis(angle, Vector3.up), scale);
+            GenDraw.DrawMeshNowOrLater(west ? MeshPool.plane10Flip : MeshPool.plane10, matrix, graphic.MatSingleFor(staff), drawNow: false);
+        }
     }
 
     [HarmonyPatch(typeof(PawnRenderUtility), nameof(PawnRenderUtility.DrawEquipmentAiming),
@@ -102,12 +163,7 @@ namespace Muelsyse
             {
                 return Patch_PawnRenderUtility_DrawCarriedWeapon.AimAngleOffset;
             }
-            return carried.Facing switch
-            {
-                0 => Patch_PawnRenderUtility_DrawCarriedWeapon.NorthAngleOffset,
-                1 or 3 => Patch_PawnRenderUtility_DrawCarriedWeapon.SideFacingAngleOffset,
-                _ => def.equippedAngleOffset
-            };
+            return Patch_PawnRenderUtility_DrawCarriedWeapon.GripAngle(carried.Facing, def);
         }
     }
 }

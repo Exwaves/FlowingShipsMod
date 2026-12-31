@@ -65,4 +65,9 @@
   <Muelsyse_EcoCoupling_Applied>{0} flowing shape(s) linked by the water.</Muelsyse_EcoCoupling_Applied>
   <Muelsyse_EcoStaff_InjuryLabel>rupture</Muelsyse_EcoStaff_InjuryLabel>
   <Muelsyse_NonEntropy_Applied>Non-entropy adaptation: {0} flowing shape(s) made whole, {1} enemy(ies) stunned.</Muelsyse_NonEntropy_Applied>
+  <Muelsyse_SwimUnavailable>Muelsyse cannot swim right now.</Muelsyse_SwimUnavailable>
+  <Muelsyse_SwimDrafted>Undraft Muelsyse to swim.</Muelsyse_SwimDrafted>
+  <Muelsyse_SwimBusy>Already heading for the water or swimming.</Muelsyse_SwimBusy>
+  <Muelsyse_SwimFull>Water is already full.</Muelsyse_SwimFull>
+  <Muelsyse_SwimNoWater>No safe, reachable water in the allowed area.</Muelsyse_SwimNoWater>
 </LanguageData>
