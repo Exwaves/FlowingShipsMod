@@ -31,6 +31,7 @@
     <defName>Muelsyse_NonEntropyAdaptation</defName>
     <label>shallow non-entropy adaptation</label>
     <iconPath>UI/Icons/Muelsyse_NonEntropyAdaptation</iconPath>
+    <gizmoClass>Muelsyse.MuelsyseAbilityCommand</gizmoClass>
     <cooldownTicksRange>300000</cooldownTicksRange>
     <hostile>false</hostile>
     <groupAbility>true</groupAbility>

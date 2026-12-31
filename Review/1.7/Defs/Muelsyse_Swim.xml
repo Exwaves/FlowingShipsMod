@@ -14,6 +14,7 @@
     <abilityClass>Muelsyse.Ability_MuelsyseSwim</abilityClass>
     <jobDef>Muelsyse_SwimForWater</jobDef>
     <label>swim</label>
+    <iconPath>UI/Icons/Muelsyse_Swim</iconPath>
     <hostile>false</hostile>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>

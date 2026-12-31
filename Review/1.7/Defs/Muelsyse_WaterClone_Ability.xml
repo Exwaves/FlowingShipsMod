@@ -4,6 +4,7 @@
     <defName>Muelsyse_SummonWaterClone</defName>
     <label>summon flowing shape</label>
     <iconPath>UI/Icons/Muelsyse_Summon</iconPath>
+    <gizmoClass>Muelsyse.MuelsyseAbilityCommand</gizmoClass>
     <jobDef>CastAbilityOnThing</jobDef>
     <cooldownTicksRange>2500</cooldownTicksRange>
     <hostile>false</hostile>
@@ -33,6 +34,7 @@
     <defName>Muelsyse_SummonWaterCloneBurst</defName>
     <label>summon flowing shape swarm</label>
     <iconPath>UI/Icons/Muelsyse_SummonSwarm</iconPath>
+    <gizmoClass>Muelsyse.MuelsyseAbilityCommand</gizmoClass>
     <jobDef>CastAbilityOnThing</jobDef>
     <cooldownTicksRange>300000</cooldownTicksRange>
     <hostile>false</hostile>

@@ -9,7 +9,8 @@ namespace Muelsyse
     [StaticConstructorOnStartup]
     public sealed class MuelsyseCloneSkillVfx : MapComponent
     {
-        private const int HealLifetime = 34, TransitionLifetime = 42;
+        private const int HealLifetime = MuelsyseEcoCouplingVfx.HealFrames * MuelsyseEcoCouplingVfx.FrameTicks;
+        private const int TransitionLifetime = 42;
         private const int FrameTicks = 2, WaveFrames = 54, StunFrames = 16, ReflowFrames = 39;
         private const int SurgeLifetime = WaveFrames * FrameTicks, StunLifetime = 48 * FrameTicks;
         private const int MaxSurges = 32;
@@ -46,7 +47,7 @@ namespace Muelsyse
         }
 
         private MaterialPropertyBlock properties;
-        private Material leaf, orbit, heal, pearl;
+        private Material pearl;
         private Material spiral, wake, glimmer, fracture, mirror;
 
         public MuelsyseCloneSkillVfx(Map map) : base(map) => absent = pawn => !Present(pawn);
@@ -130,13 +131,28 @@ namespace Muelsyse
         public override void MapComponentDraw()
         {
             if (map != Find.CurrentMap || Empty) return;
-            EnsureMaterials();
+            properties ??= new MaterialPropertyBlock();
             int tick = GenTicks.TicksGame;
             CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(4);
-            foreach (Pawn p in coupled)
-                if (Visible(p, view)) DrawOrbit(p, tick);
+            foreach (Pawn pawn in coupled)
+            {
+                if (!Visible(pawn, view)) continue;
+                Vector3 feet = pawn.DrawPos;
+                float scale = CouplingScale(pawn, feet, view);
+                int frame = MuelsyseEcoCouplingVfx.Phase(pawn.thingIDNumber, tick);
+                MuelsyseEcoCouplingVfx.Draw(feet, scale, frame, properties);
+            }
+
             foreach (var pair in healing)
-                if (Visible(pair.Key, view)) DrawHealing(pair.Key.DrawPos, tick - pair.Value);
+            {
+                int age = tick - pair.Value;
+                if ((uint)age >= HealLifetime || !Visible(pair.Key, view)) continue;
+                Vector3 feet = pair.Key.DrawPos;
+                MuelsyseEcoCouplingVfx.Draw(feet, CouplingScale(pair.Key, feet, view),
+                    MuelsyseEcoCouplingVfx.LoopFrames + age / MuelsyseEcoCouplingVfx.FrameTicks, properties);
+            }
+            if (accents.Count == 0 && surges.Count == 0 && transitions.Count == 0) return;
+            EnsureMaterials();
             foreach (var a in accents)
             {
                 int age = tick - a.StartTick;
@@ -235,35 +251,21 @@ namespace Muelsyse
             Draw(Frame(reflowFront, "Reflow/Front", frame), At(feet, 0, downed ? .07f : .22f), Top, 5f, 5f, 0, 1f);
         }
 
-        private void DrawOrbit(Pawn pawn, int tick)
+        private float CouplingScale(Pawn pawn, Vector3 feet, CellRect view)
         {
-            Vector3 feet = pawn.DrawPos;
-            Vector3 waist = feet;
-            waist.z += 0.18f;
-            float turn = (tick % 240) / 240f;
-            float seed = (pawn.thingIDNumber % 29) / 29f;
-            float rippleOpacity = 0.47f + 0.08f * Mathf.Sin((turn + seed) * 2f * Mathf.PI);
-            Draw(orbit, feet, AltitudeLayer.MoteLow, 1.22f, 0.67f, 0f, rippleOpacity);
-
-            for (int i = 0; i < 3; i++)
+            if (coupled.Count <= 1) return 1f;
+            const float full = 1.8f * 1.8f;
+            float nearest = full;
+            foreach (Pawn other in coupled)
             {
-                float angle = (turn + seed + i / 3f) * 2f * Mathf.PI;
-                float depth = Mathf.Sin(angle);
-                Vector3 position = waist + new Vector3(Mathf.Cos(angle) * 0.49f, 0f, depth * 0.21f);
-                bool behind = depth > 0f;
-                Draw(leaf, position, behind ? AltitudeLayer.MoteLow : AltitudeLayer.MoteOverheadLow,
-                    0.26f, 0.17f, -25f + Mathf.Cos(angle) * 33f, behind ? 0.57f : 0.84f);
+                if (other == pawn || !Visible(other, view) ||
+                    other.Position.DistanceToSquared(pawn.Position) > 16) continue;
+                Vector3 pos = other.DrawPos;
+                float x = feet.x - pos.x, z = feet.z - pos.z;
+                nearest = Mathf.Min(nearest, x * x + z * z);
+                if (nearest <= 1f) return .83f;
             }
-        }
-
-        private void DrawHealing(Vector3 position, int age)
-        {
-            float progress = age / (float)HealLifetime;
-            if (progress < 0f || progress >= 1f)
-                return;
-            position.z += Mathf.Lerp(0.02f, 0.53f, progress);
-            float opacity = Mathf.Clamp01(progress * 7f) * (1f - progress);
-            Draw(heal, position, AltitudeLayer.MoteOverhead, 0.39f, 0.81f, -10f, opacity);
+            return Mathf.SmoothStep(.83f, 1f, (nearest - 1f) / (full - 1f));
         }
 
         private static Material Frame(Material[] cache, string prefix, int index) =>
@@ -317,14 +319,12 @@ namespace Muelsyse
 
         private void EnsureMaterials()
         {
-            if (properties != null) return;
+            if (pearl != null) return;
 
             static Material Load(string name, bool luminous = true) => MaterialPool.MatFrom(
                 TextureFolder + name, luminous ? ShaderDatabase.TransparentPostLight : ShaderDatabase.Transparent);
-            leaf = Load("Leaf", false); orbit = Load("Orbit", false); heal = Load("HealRibbon", false);
             pearl = Load("Pearl"); spiral = Load("Helix"); wake = Load("Wake", false); fracture = Load("Break");
             glimmer = Load("Glimmer"); mirror = Load("Mirror");
-            properties = new MaterialPropertyBlock();
         }
 
         private void Draw(Material material, Vector3 position, AltitudeLayer layer, float width,

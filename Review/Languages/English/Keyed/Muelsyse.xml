@@ -70,4 +70,7 @@
   <Muelsyse_SwimBusy>Already heading for the water or swimming.</Muelsyse_SwimBusy>
   <Muelsyse_SwimFull>Water is already full.</Muelsyse_SwimFull>
   <Muelsyse_SwimNoWater>No safe, reachable water in the allowed area.</Muelsyse_SwimNoWater>
+  <Muelsyse_SummonWaterClone_ButtonLabel>Summon</Muelsyse_SummonWaterClone_ButtonLabel>
+  <Muelsyse_SummonWaterCloneBurst_ButtonLabel>Swarm</Muelsyse_SummonWaterCloneBurst_ButtonLabel>
+  <Muelsyse_NonEntropyAdaptation_ButtonLabel>Adaptation</Muelsyse_NonEntropyAdaptation_ButtonLabel>
 </LanguageData>

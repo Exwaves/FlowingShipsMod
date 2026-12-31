@@ -10,7 +10,7 @@
     <defName>Muelsyse_CopySkills</defName>
     <label>copy</label>
     <abilityClass>Muelsyse.MuelsyseAbility_CopySkills</abilityClass>
-    <iconPath>UI/Commands/CopySettings</iconPath>
+    <iconPath>UI/Icons/Muelsyse_CopySkills</iconPath>
     <jobDef>Muelsyse_CopySkillsJob</jobDef>
     <cooldownTicksRange>120000</cooldownTicksRange>
     <hostile>false</hostile>
