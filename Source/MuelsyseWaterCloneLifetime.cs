@@ -55,6 +55,7 @@ namespace Muelsyse
                     continue;
                 }
                 Observe(pawn);
+                MuelsyseWaterCloneHealth.RemoveExistingDiseases(pawn);
                 MuelsyseWaterClone.UpdateDefaultName(pawn);
                 MuelsyseWaterClone.EnsureCloneAbilities(pawn);
                 if (!MuelsyseWaterClone.IsSwarm(pawn))

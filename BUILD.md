@@ -1,8 +1,8 @@
-# Build and verify · 0.7.1
+# Build and verify · 0.7.2
 
 [简体中文](#简体中文)
 
-Use a clean checkout of tag `v0.7.1`. These instructions target Windows with the .NET SDK pinned by [global.json](global.json) to 10.0.402 and PowerShell 7. The original inputs were RimWorld 1.7.5041 rev1065 and Harmony 3.0.0.0-rc.11. The four reference hashes in [REFERENCES.txt](Checksums/0.7.1/REFERENCES.txt) identify the exact assemblies. No download of external packages is needed. Obtain the references from your own installation. Biotech and Humanoid Alien Races are runtime requirements for playing the mod.
+Use a clean checkout of tag `v0.7.2`. These instructions target Windows with the .NET SDK pinned by [global.json](global.json) to 10.0.402 and PowerShell 7. The original inputs were RimWorld 1.7.5041 rev1065 and Harmony 3.0.0.0-rc.11. The four reference hashes in [REFERENCES.txt](Checksums/0.7.2/REFERENCES.txt) identify the exact assemblies. No download of external packages is needed. Obtain the references from your own installation. Biotech and Humanoid Alien Races are runtime requirements for playing the mod.
 
 Open PowerShell at the repository root. Run the following blocks in order. Set the three paths using the prompts. The first folder contains the three game DLLs. The second input is the file `0Harmony.dll`. The third folder is the downloaded item root containing `About` and `1.7`, usually under `steamapps/workshop/content/294100/3863575528`.
 
@@ -41,7 +41,7 @@ The release target always includes `MUELSYSE_WORKSHOP`. Only the C# project is b
 
 ## 简体中文
 
-使用 `v0.7.1` 标签的干净副本。验证环境为 Windows、PowerShell 7、.NET SDK 10.0.402、RimWorld 1.7.5041 rev1065、Harmony 3.0.0.0-rc.11。依赖的精确版本以[四个引用程序集的校验值](Checksums/0.7.1/REFERENCES.txt)为准。使用自己合法安装的依赖，无需下载额外的包。实际游玩还需要 Biotech 和 Humanoid Alien Races。
+使用 `v0.7.2` 标签的干净副本。验证环境为 Windows、PowerShell 7、.NET SDK 10.0.402、RimWorld 1.7.5041 rev1065、Harmony 3.0.0.0-rc.11。依赖的精确版本以[四个引用程序集的校验值](Checksums/0.7.2/REFERENCES.txt)为准。使用自己合法安装的依赖，无需下载额外的包。实际游玩还需要 Biotech 和 Humanoid Alien Races。
 
 在仓库根目录打开 PowerShell，依次执行上方三段命令。
 

@@ -18,6 +18,7 @@
       <thinkTreeMain>Muelsyse_WaterCloneMain</thinkTreeMain>
       <thinkTreeConstant>Muelsyse_WaterCloneInterrupts</thinkTreeConstant>
       <intelligence>ToolUser</intelligence>
+      <isImmuneToInfections>true</isImmuneToInfections>
       <foodType>None</foodType>
       <needsRest>false</needsRest>
       <hasCorpse>false</hasCorpse>

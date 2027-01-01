@@ -21,4 +21,22 @@ namespace Muelsyse
                 __result *= Mathf.Lerp(LowWaterWeight, FullWaterWeight, hydro.ValuePercent);
         }
     }
+
+    [HarmonyPatch]
+    internal static class Patch_MuelsyseSwimmingBackHair
+    {
+        private static System.Reflection.MethodBase TargetMethod() =>
+            AccessTools.DeclaredMethod(AccessTools.TypeByName("AlienRace.AlienPawnRenderNodeWorker_BodyAddon"),
+                "CanDrawNow", new[] { typeof(PawnRenderNode), typeof(PawnDrawParms) });
+
+        private static void Postfix(PawnRenderNode node, in PawnDrawParms parms, ref bool __result)
+        {
+            if (!__result || !parms.swimming || parms.Portrait || parms.Cache || parms.Statue)
+                return;
+
+            if ((parms.flipHead ? parms.facing.Opposite : parms.facing) == Rot4.South &&
+                node.Props.debugLabel == "BackHair" && MuelsyseIdentity.IsMuelsyse(parms.pawn))
+                __result = false;
+        }
+    }
 }
