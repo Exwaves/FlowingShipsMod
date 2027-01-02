@@ -46,6 +46,36 @@ namespace Muelsyse
             };
         }
 
+        private Pawn condenser;
+        private GameComponent_MuelsyseUnique visualClock;
+        private double condenseStarted;
+
+        internal void BeginCondensing(Pawn pawn)
+        {
+            condenser = pawn;
+            visualClock = Current.Game.GetComponent<GameComponent_MuelsyseUnique>();
+            int elapsed = Math.Max(0, GenTicks.TicksGame - pawn.CurJob.startTick);
+            condenseStarted = visualClock.VisualTicks - elapsed;
+        }
+
+        internal void EndCondensing(Pawn pawn)
+        {
+            if (condenser == pawn) condenser = null;
+        }
+
+        private void DrawCondensing(Vector3 feet)
+        {
+            double age = visualClock.VisualTicks - condenseStarted;
+            int frame = (int)((age % MuelsyseMoonDew.LoopTicks) * MuelsyseMoonDew.Frames / MuelsyseMoonDew.LoopTicks);
+            MaterialPropertyBlock fade = null;
+            if (age < 24.0)
+            {
+                fade = properties ??= new MaterialPropertyBlock();
+                fade.SetColor(ShaderPropertyIDs.Color, new Color(1f, 1f, 1f, Ramp((float)age / 24f)));
+            }
+            MuelsyseMoonDew.Draw(feet, frame, fade);
+        }
+
         private MaterialPropertyBlock properties;
         private Material pearl;
         private Material spiral, wake, glimmer, fracture, mirror;
@@ -130,7 +160,14 @@ namespace Muelsyse
 
         public override void MapComponentDraw()
         {
-            if (map != Find.CurrentMap || Empty) return;
+            if (map != Find.CurrentMap) return;
+            if (condenser != null)
+            {
+                if (!Present(condenser) || !WaterWork.Condensing(condenser)) condenser = null;
+                else if (Visible(condenser.Position, Find.CameraDriver.CurrentViewRect.ExpandedBy(2)))
+                    DrawCondensing(condenser.DrawPos);
+            }
+            if (Empty) return;
             properties ??= new MaterialPropertyBlock();
             int tick = GenTicks.TicksGame;
             CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(4);

@@ -68,6 +68,9 @@ namespace Muelsyse
                 if (MuelsyseIdentity.IsMuelsyse(__instance))
                 {
                     __instance.abilities?.GainAbility(MuelsyseSwimDefOf.Muelsyse_Swim);
+                    __instance.abilities?.GainAbility(MuelsyseSwimDefOf.Muelsyse_Condense);
+                    if (WaterWork.Condensing(__instance))
+                        __instance.Map.GetComponent<MuelsyseCloneSkillVfx>()?.BeginCondensing(__instance);
 
                     if (__instance.CurJob is { } job && job.def == MuelsyseSwimDefOf.Muelsyse_Swim.jobDef)
                         job.swimming = MuelsyseWaterWalking.IsSurfaceWater(__instance.Position, __instance.Map);

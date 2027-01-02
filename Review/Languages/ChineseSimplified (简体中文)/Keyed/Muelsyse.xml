@@ -11,7 +11,7 @@
   <Muelsyse_SettingsTitle>缪尔赛思</Muelsyse_SettingsTitle>
   <Muelsyse_SettingsReminders>提醒与预览</Muelsyse_SettingsReminders>
   <Muelsyse_SettingsWater>水分即将耗尽时提醒</Muelsyse_SettingsWater>
-  <Muelsyse_SettingsWaterDesc>水分降至 {0} 点或以下且仍在流失时提示一次。恢复至 {1} 点后可再次提醒。</Muelsyse_SettingsWaterDesc>
+  <Muelsyse_SettingsWaterDesc>水分降至 {0} 点或以下时提醒一次，回升至 {1} 点后重置。</Muelsyse_SettingsWaterDesc>
   <Muelsyse_SettingsStaff>缪尔赛思恢复行动后提示遗落的法杖</Muelsyse_SettingsStaff>
   <Muelsyse_SettingsStaffDesc>左键定位她倒地时遗落的法杖，右键忽略本次提醒。不会更改物品的禁用状态。</Muelsyse_SettingsStaffDesc>
   <Muelsyse_SettingsCopyPreview>显示「复制」技能变化预览</Muelsyse_SettingsCopyPreview>
@@ -27,16 +27,14 @@
   <Muelsyse_SourceWalk>水面移动</Muelsyse_SourceWalk>
   <Muelsyse_SourceNone>暂无</Muelsyse_SourceNone>
   <Muelsyse_SourceBoth>{0}、{1}</Muelsyse_SourceBoth>
-  <Muelsyse_HydroUntilDry>按当前速度，{0}后耗尽</Muelsyse_HydroUntilDry>
-  <Muelsyse_HydroUntilFull>正在补水，{0}后补满</Muelsyse_HydroUntilFull>
   <Muelsyse_HydroFull>水分已满</Muelsyse_HydroFull>
   <Muelsyse_HydroHours>约 {0} 小时</Muelsyse_HydroHours>
   <Muelsyse_HydroDays>约 {0} 天</Muelsyse_HydroDays>
   <Muelsyse_HydroUnderHour>不到 1 小时</Muelsyse_HydroUnderHour>
-  <Muelsyse_HydroWhenDry>耗尽时移速降至 30%，心情 −20。</Muelsyse_HydroWhenDry>
+  <Muelsyse_HydroWhenDry>耗尽时移速为 90%，心情 −6。</Muelsyse_HydroWhenDry>
   <Muelsyse_HydroSafety>静立水面不补水，毒水仍会导致中毒。</Muelsyse_HydroSafety>
-  <Muelsyse_WaterLowMessage>{0}的水分将在{1}内耗尽。可让她在洁净水面上移动或游泳，雨天也能补水。</Muelsyse_WaterLowMessage>
-  <Muelsyse_WaterDryMessage>{0}的水分已耗尽。可让她在洁净水面上移动或游泳，雨天也能补水。</Muelsyse_WaterDryMessage>
+  <Muelsyse_WaterLowMessage>{0}只剩 {1} 点水分了。可使用凝露或游泳补水。</Muelsyse_WaterLowMessage>
+  <Muelsyse_WaterDryMessage>{0}的水分已耗尽。即使附近没有水域，也可以用凝露补水。</Muelsyse_WaterDryMessage>
   <Muelsyse_WaterClone_CannotDraftHere>该流形当前无法征召。集群流形需要与缪尔赛思在同一张地图。</Muelsyse_WaterClone_CannotDraftHere>
   <Muelsyse_WaterClone_CaravanSection>流形</Muelsyse_WaterClone_CaravanSection>
   <Muelsyse_CopySkills_InvalidTarget>请选择同地图上具有技能的友方角色。</Muelsyse_CopySkills_InvalidTarget>
@@ -48,10 +46,10 @@
   <Muelsyse_VisitorReject>婉拒她的请求</Muelsyse_VisitorReject>
   <Muelsyse_VisitorJoined>缪尔赛思加入了殖民地。</Muelsyse_VisitorJoined>
   <Muelsyse_VisitorMissing>无法让访客加入：缺少 {DEF}，或者找不到可用的地图。</Muelsyse_VisitorMissing>
-  <Muelsyse_HydroDrain>每天自然流失 {0}</Muelsyse_HydroDrain>
+  <Muelsyse_HydroDrain>70 点以上且未补水时，每 4.8 小时流失 1 点，每天共 {0} 点。</Muelsyse_HydroDrain>
   <Muelsyse_HydroRain>下雨时每天补充 {0}</Muelsyse_HydroRain>
   <Muelsyse_HydroSwim>游泳或在水面上移动时每天补充 {0}</Muelsyse_HydroSwim>
-  <Muelsyse_HydroEmpty>水分已经耗尽：移动速度 ×0.3，心情 −20。</Muelsyse_HydroEmpty>
+  <Muelsyse_HydroEmpty>水分已耗尽，移速为 90%，心情 −6。</Muelsyse_HydroEmpty>
   <Muelsyse_WaterClone_DisplayName>流形</Muelsyse_WaterClone_DisplayName>
   <Muelsyse_Summon_NoGene>只有携带「流体共生」基因的人才能召唤流形。</Muelsyse_Summon_NoGene>
   <Muelsyse_Summon_NoWater>水分不足：需要 {0} 点水分。</Muelsyse_Summon_NoWater>
@@ -70,4 +68,20 @@
   <Muelsyse_SwimBusy>正在前往水域或游泳。</Muelsyse_SwimBusy>
   <Muelsyse_SwimFull>水分已满。</Muelsyse_SwimFull>
   <Muelsyse_SwimNoWater>允许区域内没有安全且可到达的水域。</Muelsyse_SwimNoWater>
+  <Muelsyse_AutoGoal>自动补水目标  {0} 点</Muelsyse_AutoGoal>
+  <Muelsyse_AutoHint>拖动金色标记设定目标，拖到 0 改为手动。自动补水时优先去附近安全水域游泳，没有合适水域则原地凝露。</Muelsyse_AutoHint>
+  <Muelsyse_AutoOff>自动补水已关闭</Muelsyse_AutoOff>
+  <Muelsyse_AutoReserve>达到高水位目标后，自然流失 5 点再自动补水。</Muelsyse_AutoReserve>
+  <Muelsyse_DewBusy>正在凝露。</Muelsyse_DewBusy>
+  <Muelsyse_DewDanger>请先移动到安全的位置。</Muelsyse_DewDanger>
+  <Muelsyse_DewDrafted>请先解除征召。</Muelsyse_DewDrafted>
+  <Muelsyse_DewNeeds>缪尔赛思需要先进食或休息。</Muelsyse_DewNeeds>
+  <Muelsyse_DewUnavailable>缪尔赛思目前无法凝露。</Muelsyse_DewUnavailable>
+  <Muelsyse_HydroCosts>常驻流形 25  ·  流形集群 70  ·  同时召唤 95</Muelsyse_HydroCosts>
+  <Muelsyse_HydroDew>原地凝露每小时补充 {0} 点。</Muelsyse_HydroDew>
+  <Muelsyse_HydroLow>水分不足，可使用凝露补水。</Muelsyse_HydroLow>
+  <Muelsyse_HydroStable>水分保持稳定。</Muelsyse_HydroStable>
+  <Muelsyse_HydroUntilGoal>补到 {0} 点还需{1}</Muelsyse_HydroUntilGoal>
+  <Muelsyse_HydroUntilStable>{0}后稳定在 70 点</Muelsyse_HydroUntilStable>
+  <Muelsyse_SourceDew>凝露</Muelsyse_SourceDew>
 </LanguageData>

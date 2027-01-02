@@ -21,7 +21,9 @@ namespace Muelsyse
         private static Texture2D drop;
         private static readonly Color LowTint = new Color(1f, 0.75f, 0.41f);
         private Gene_Hydro.Flow lastFlow;
-        private float lastValue, lastMax;
+        protected override int Increments => 20;
+        private int lastTarget = -1, nextRefresh;
+        private float lastValue, lastMax, lastGoal;
         private string lastTooltip;
 
         public GeneGizmo_Hydro(Gene_Resource gene, List<IGeneResourceDrain> drainGenes, Color barColor, Color barHighlightColor)
@@ -47,21 +49,37 @@ namespace Muelsyse
             {
                 GUI.color = Color.white;
                 Widgets.DrawWindowBackground(panel, Panel);
-                drop ??= ContentFinder<Texture2D>.Get("Muelsyse/VFX/CloneSkills/Drop");
-                GUI.color = new Color(0.76f, 0.84f, 0.78f, 0.85f);
-                Widgets.DrawTextureFitted(new Rect(inner.x + 1f, inner.y + 4f, 14f, 17f), drop, 0.91f);
-
-                Rect title = new Rect(inner.x + 21f, inner.y, inner.width - 75f, 24f);
-                Text.Font = GameFont.Small;
-                Text.Anchor = TextAnchor.MiddleLeft;
-                Text.WordWrap = false;
-                GUI.color = TitleTint;
-                Widgets.Label(title, Title.Truncate(title.width));
-
+                int goal = ((Gene_Hydro)gene).AutoTarget;
+                string label = Title;
+                string value = BarLabel;
+                string goalLabel = goal > 0 ? "→ " + goal : null;
                 Text.Font = GameFont.Tiny;
+                Text.WordWrap = false;
+                float amountWidth = Mathf.Ceil(Text.CalcSize(value).x) + 2f;
+                float goalWidth = goalLabel == null ? 0f : Mathf.Ceil(Text.CalcSize(goalLabel).x) + 6f;
+                float available = inner.width - amountWidth - goalWidth - 3f;
+                float inset = Text.CalcSize(label).x + 22f <= available ? 20f : 0f;
+                if (inset > 0f)
+                {
+                    drop ??= ContentFinder<Texture2D>.Get("Muelsyse/VFX/CloneSkills/Drop");
+                    GUI.color = new Color(.76f, .84f, .78f, .85f);
+                    Widgets.DrawTextureFitted(new Rect(inner.x + 1f, inner.y + 4f, 14f, 17f), drop, .91f);
+                }
                 Text.Anchor = TextAnchor.MiddleRight;
                 GUI.color = NumberTint;
-                Widgets.Label(new Rect(inner.xMax - 54f, inner.y + 1f, 54f, 24f), BarLabel);
+                Widgets.Label(new Rect(inner.xMax - amountWidth, inner.y + 1f, amountWidth, 24f), value);
+                if (goalLabel != null)
+                {
+                    GUI.color = new Color(1f, .81f, .43f);
+                    Text.Anchor = TextAnchor.MiddleCenter;
+                    Widgets.Label(new Rect(inner.x + available, inner.y + 1f, goalWidth, 24f), goalLabel);
+                }
+                Rect title = new Rect(inner.x + inset, inner.y, available - inset, 24f);
+                Text.Font = GameFont.Small;
+                if (Text.CalcSize(label).x > title.width) Text.Font = GameFont.Tiny;
+                Text.Anchor = TextAnchor.MiddleLeft;
+                GUI.color = TitleTint;
+                Widgets.Label(title, label.Truncate(title.width));
 
                 GUI.color = Color.white;
                 Widgets.DrawLineHorizontal(inner.x + 1f, inner.y + 29f, inner.width - 2f, Divider);
@@ -99,10 +117,16 @@ namespace Muelsyse
 
         protected override string GetTooltip()
         {
-            var flow = ((Gene_Hydro)gene).CurrentFlow;
+            var hydro = (Gene_Hydro)gene;
+            var flow = hydro.CurrentFlow;
+            float goal = WaterWork.Goal(hydro.pawn.CurJob, hydro);
 
-            if (lastTooltip != null && flow == lastFlow && gene.Value == lastValue && gene.Max == lastMax)
+            if (lastTooltip != null && flow == lastFlow && gene.Value == lastValue && gene.Max == lastMax && GenTicks.TicksGame < nextRefresh &&
+                lastTarget == hydro.AutoTarget && lastGoal == goal)
                 return lastTooltip;
+            nextRefresh = GenTicks.TicksGame + 250;
+            lastTarget = hydro.AutoTarget;
+            lastGoal = goal;
             lastFlow = flow;
             lastValue = gene.Value;
             lastMax = gene.Max;
@@ -111,7 +135,8 @@ namespace Muelsyse
 
         private string BuildTooltip(Gene_Hydro.Flow flow)
         {
-            string water = flow.Swimming ? "Muelsyse_SourceSwim".Translate().Resolve()
+            string water = flow.Condensing ? "Muelsyse_SourceDew".Translate().Resolve()
+                : flow.Swimming ? "Muelsyse_SourceSwim".Translate().Resolve()
                 : flow.Walking ? "Muelsyse_SourceWalk".Translate().Resolve() : null;
             string sources = flow.Rain
                 ? (water == null ? "Muelsyse_SourceRain".Translate().Resolve()
@@ -126,21 +151,31 @@ namespace Muelsyse
                 + "  " + amount + " / " + gene.MaxForDisplay
                 + "\n" + "Muelsyse_HydroNet".Translate(current.ToString("+0;-0;0")).Resolve()
                 + "\n" + "Muelsyse_HydroSource".Translate(sources).Resolve();
-            if (rate < 0f && !empty)
-            {
-                string eta = "Muelsyse_HydroUntilDry".Translate(Gene_Hydro.TimeRemaining(gene.Value, -rate)).Resolve();
-                text += "\n" + (gene.Value <= Gene_Hydro.WarnBelow ? eta.Colorize(LowTint) : eta);
-            }
+            if (rate < 0f)
+                text += "\n" + "Muelsyse_HydroUntilStable".Translate(
+                    Gene_Hydro.TimeRemaining(((Gene_Hydro)gene).UnspentExcess, -rate)).Resolve();
             else if (rate > 0f)
             {
+                float goal = flow.Rain || lastGoal <= gene.Value ? gene.Max : lastGoal;
                 text += "\n" + (full ? "Muelsyse_HydroFull".Translate().Resolve() :
-                    "Muelsyse_HydroUntilFull".Translate(Gene_Hydro.TimeRemaining(gene.Max - gene.Value, rate)).Resolve());
+                    "Muelsyse_HydroUntilGoal".Translate(goal, Gene_Hydro.TimeRemaining(goal - gene.Value, rate)).Resolve());
             }
+            else text += "\n" + "Muelsyse_HydroStable".Translate().Resolve();
+
+            text += "\n\n" + (lastTarget > 0 ? "Muelsyse_AutoGoal".Translate(lastTarget).Resolve() :
+                "Muelsyse_AutoOff".Translate().Resolve());
+            if (lastTarget > Gene_Hydro.StableLevel)
+                text += "\n" + "Muelsyse_AutoReserve".Translate().Resolve();
+            text += "\n" + "Muelsyse_AutoHint".Translate().Resolve()
+                + "\n" + "Muelsyse_HydroCosts".Translate().Resolve();
             if (empty)
                 text += "\n" + "Muelsyse_HydroEmpty".Translate().Resolve().Colorize(ColorLibrary.RedReadable);
+            else if (gene.Value <= Gene_Hydro.WarnBelow)
+                text += "\n" + "Muelsyse_HydroLow".Translate().Resolve().Colorize(LowTint);
             return text + "\n\n" + "Muelsyse_HydroDrain".Translate(Gene_Hydro.DailyLoss).Resolve()
                 + "\n" + "Muelsyse_HydroRain".Translate(Gene_Hydro.RainGainPerDay).Resolve()
                 + "\n" + "Muelsyse_HydroSwim".Translate(Gene_Hydro.SwimGainPerDay).Resolve()
+                + "\n" + "Muelsyse_HydroDew".Translate(Gene_Hydro.DewGainPerHour).Resolve()
                 + "\n\n" + (empty ? "" : "Muelsyse_HydroWhenDry".Translate().Resolve() + "\n")
                 + "Muelsyse_HydroSafety".Translate().Resolve();
         }

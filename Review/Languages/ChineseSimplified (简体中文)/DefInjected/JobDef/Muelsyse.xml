@@ -2,4 +2,5 @@
 <LanguageData>
   <Muelsyse_CopySkillsJob.reportString>正在复制 TargetA 的技能。</Muelsyse_CopySkillsJob.reportString>
   <Muelsyse_SwimForWater.reportString>正在游泳补充水分。</Muelsyse_SwimForWater.reportString>
+  <Muelsyse_CondenseWater.reportString>正在凝露</Muelsyse_CondenseWater.reportString>
 </LanguageData>

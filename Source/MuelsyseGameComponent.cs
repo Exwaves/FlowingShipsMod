@@ -79,6 +79,7 @@ namespace Muelsyse
 
         private double expressionTicks;
         internal int ExpressionTick => (int)expressionTicks;
+        internal double VisualTicks => expressionTicks;
 
         public override void GameComponentUpdate()
         {

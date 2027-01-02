@@ -8,8 +8,9 @@
     <resourceGizmoType>Muelsyse.GeneGizmo_Hydro</resourceGizmoType>
     <resourceLabel>water</resourceLabel>
     <resourceGizmoThresholds>
-      <li>0.3</li>
-      <li>0.6</li>
+      <li>0.25</li>
+      <li>0.7</li>
+      <li>0.95</li>
     </resourceGizmoThresholds>
     <showGizmoOnWorldView>true</showGizmoOnWorldView>
     <showGizmoWhenDrafted>true</showGizmoWhenDrafted>
@@ -26,6 +27,7 @@
     <abilities>
       <li>Muelsyse_SummonWaterClone</li>
       <li>Muelsyse_SummonWaterCloneBurst</li>
+      <li>Muelsyse_Condense</li>
     </abilities>
   </GeneDef>
 </Defs>

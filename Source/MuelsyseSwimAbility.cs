@@ -10,6 +10,7 @@ namespace Muelsyse
     internal static class MuelsyseSwimDefOf
     {
         public static AbilityDef Muelsyse_Swim;
+        public static AbilityDef Muelsyse_Condense;
 
         static MuelsyseSwimDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(MuelsyseSwimDefOf));
     }
@@ -38,7 +39,7 @@ namespace Muelsyse
                 reason = "Muelsyse_SwimDrafted".Translate();
             else if (hydro.Value >= hydro.Max)
                 reason = "Muelsyse_SwimFull".Translate();
-            else if (!pawn.Map.terrainGrid.AnyWaterCells)
+            else if (!SwimWater.HasSurface(pawn.Map))
                 reason = "Muelsyse_SwimNoWater".Translate();
             else
                 return false;
@@ -55,10 +56,7 @@ namespace Muelsyse
                 Messages.Message("Muelsyse_SwimNoWater".Translate(), pawn, MessageTypeDefOf.RejectInput, false);
                 return;
             }
-            Job order = JobMaker.MakeJob(def.jobDef, water);
-            order.ability = this;
-            order.verbToUse = verb;
-            order.locomotionUrgency = LocomotionUrgency.Jog;
+            Job order = WaterWork.Order(this, water);
             pawn.jobs.TryTakeOrderedJob(order, JobTag.Misc);
         }
     }
@@ -67,6 +65,37 @@ namespace Muelsyse
     {
 
         private static readonly ConditionalWeakTable<Map, FloodFiller> Searches = new();
+
+        private static readonly System.Reflection.FieldInfo WaterTiles =
+            typeof(TerrainGrid).GetField("waterCells", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+        private static readonly ConditionalWeakTable<Map, SurfaceCheck> SurfaceChecks = new();
+
+        private sealed class SurfaceCheck
+        {
+            internal IntVec3 sample = IntVec3.Invalid;
+            internal int count, retry;
+        }
+
+        internal static bool HasSurface(Map map)
+        {
+            if (!map.terrainGrid.AnyWaterCells) return false;
+            SurfaceCheck check = SurfaceChecks.GetOrCreateValue(map);
+            if (check.sample.IsValid && MuelsyseWaterWalking.IsSurfaceWater(check.sample, map)) return true;
+            if (WaterTiles?.GetValue(map.terrainGrid) is not HashSet<IntVec3> cells) return true;
+            if (!check.sample.IsValid && check.count == cells.Count && GenTicks.TicksGame < check.retry)
+                return false;
+            foreach (IntVec3 cell in cells)
+            {
+                if (!MuelsyseWaterWalking.IsSurfaceWater(cell, map)) continue;
+                check.sample = cell;
+                return true;
+            }
+            check.sample = IntVec3.Invalid;
+            check.count = cells.Count;
+            check.retry = GenTicks.TicksGame + 120;
+            return false;
+        }
+
 
         internal static bool Usable(IntVec3 cell, Pawn pawn)
         {
@@ -77,7 +106,7 @@ namespace Muelsyse
                 !PawnUtility.KnownDangerAt(cell, map, pawn) && cell.GetDangerFor(pawn, map) != Danger.Deadly;
         }
 
-        internal static IntVec3 FindEntry(Pawn pawn)
+        internal static IntVec3 FindEntry(Pawn pawn, int radius = 0)
         {
             Map map = pawn.Map;
             IntVec3 entry = IntVec3.Invalid;
@@ -85,6 +114,7 @@ namespace Muelsyse
             bool Pass(IntVec3 c)
             {
                 if (c == pawn.Position) return true;
+                if (radius > 0 && pawn.Position.DistanceToSquared(c) > radius * radius) return false;
                 if (!grid.WalkableFast(c) || c.Fogged(map) || c.IsForbidden(pawn))
                     return false;
                 if (c.GetEdifice(map) is Building_Door door && !door.CanPhysicallyPass(pawn))
@@ -125,7 +155,8 @@ namespace Muelsyse
             if (!pawn.Spawned || pawn.Drafted || pawn.Downed || pawn.InMentalState ||
                 pawn.genes?.GetFirstGeneOfType<Gene_Hydro>() is not { Active: true } hydro)
                 return JobCondition.Incompletable;
-            if (hydro.Value >= hydro.Max) return JobCondition.Succeeded;
+            if (hydro.Value >= WaterWork.Goal(job, hydro)) return JobCondition.Succeeded;
+            if (!job.playerForced && !WaterWork.MayAuto(pawn)) return JobCondition.InterruptForced;
             if (!SwimWater.Usable(job.targetA.Cell, pawn))
                 return JobCondition.Incompletable;
             return JobCondition.Ongoing;

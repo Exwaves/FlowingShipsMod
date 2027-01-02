@@ -153,9 +153,19 @@ namespace Muelsyse
             {
                 foreach (Pawn pawn in toRemove)
                 {
-                    if (!pawn.Dead && !pawn.Destroyed && !pawn.Discarded)
+                    if (!pawn.Dead && !pawn.Destroyed && !pawn.Discarded &&
+                        expiresAt.TryGetValue(pawn, out int deadline) && tick >= deadline)
                     {
+                        Map origin = pawn.SpawnedOrAnyParentSpawned ? pawn.MapHeld : null;
+                        bool swarm = MuelsyseWaterClone.IsSwarm(pawn);
                         pawn.Kill(null);
+                        if (swarm && origin != null && (pawn.Dead || pawn.Destroyed || pawn.Discarded))
+                        {
+                            Pawn owner = Current.Game.GetComponent<GameComponent_MuelsyseUnique>().LivingCharacter;
+                            if (owner?.SpawnedOrAnyParentSpawned == true && owner.MapHeld == origin &&
+                                owner.genes?.GetFirstGeneOfType<Gene_Hydro>() is { Active: true } hydro)
+                                hydro.ReturnWater();
+                        }
                     }
                     if (pawn.Dead || pawn.Destroyed || pawn.Discarded)
                     {

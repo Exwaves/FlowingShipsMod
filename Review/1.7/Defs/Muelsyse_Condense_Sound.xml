@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>Muelsyse_CondenseStart</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Muelsyse/Condense/Condense_StarStrings</clipPath>
+          </li>
+        </grains>
+        <volumeRange>43</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

@@ -15,8 +15,8 @@
     <thoughtClass>Thought_Memory</thoughtClass>
     <stages>
       <li>
-        <label>parched</label>
-        <baseMoodEffect>-20</baseMoodEffect>
+        <label>a little dry</label>
+        <baseMoodEffect>-6</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

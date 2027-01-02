@@ -11,7 +11,7 @@
   <Muelsyse_SettingsTitle>Muelsyse</Muelsyse_SettingsTitle>
   <Muelsyse_SettingsReminders>Reminders and previews</Muelsyse_SettingsReminders>
   <Muelsyse_SettingsWater>Warn when water is running low</Muelsyse_SettingsWater>
-  <Muelsyse_SettingsWaterDesc>Show one message at {0} water or below while water is draining. The warning resets at {1} water.</Muelsyse_SettingsWaterDesc>
+  <Muelsyse_SettingsWaterDesc>Warn once when water falls to {0} or less. Refill to {1} to reset the warning.</Muelsyse_SettingsWaterDesc>
   <Muelsyse_SettingsStaff>Show a lost staff alert when Muelsyse recovers</Muelsyse_SettingsStaff>
   <Muelsyse_SettingsStaffDesc>Left-click to locate the staff she dropped when downed. Right-click to dismiss this alert. The staff's forbidden status is preserved.</Muelsyse_SettingsStaffDesc>
   <Muelsyse_SettingsCopyPreview>Preview skill changes when using Copy</Muelsyse_SettingsCopyPreview>
@@ -27,16 +27,14 @@
   <Muelsyse_SourceWalk>Walking on water</Muelsyse_SourceWalk>
   <Muelsyse_SourceNone>None</Muelsyse_SourceNone>
   <Muelsyse_SourceBoth>{0} + {1}</Muelsyse_SourceBoth>
-  <Muelsyse_HydroUntilDry>Time until empty  {0}</Muelsyse_HydroUntilDry>
-  <Muelsyse_HydroUntilFull>Time until full  {0}</Muelsyse_HydroUntilFull>
   <Muelsyse_HydroFull>Water reserve full</Muelsyse_HydroFull>
   <Muelsyse_HydroHours>about {0} h</Muelsyse_HydroHours>
   <Muelsyse_HydroDays>about {0} days</Muelsyse_HydroDays>
   <Muelsyse_HydroUnderHour>less than 1 h</Muelsyse_HydroUnderHour>
-  <Muelsyse_HydroWhenDry>At zero water, movement speed drops to 30% and mood falls by 20.</Muelsyse_HydroWhenDry>
+  <Muelsyse_HydroWhenDry>Empty reserve   90% move speed, −6 mood.</Muelsyse_HydroWhenDry>
   <Muelsyse_HydroSafety>Standing still on water gives no water. Toxic water can still poison her.</Muelsyse_HydroSafety>
-  <Muelsyse_WaterLowMessage>{0} will run out of water in {1}. Walking on clean water, swimming or rain will replenish it.</Muelsyse_WaterLowMessage>
-  <Muelsyse_WaterDryMessage>{0} is out of water. Walking on clean water, swimming or rain will replenish it.</Muelsyse_WaterDryMessage>
+  <Muelsyse_WaterLowMessage>{0} has only {1} water left. Use Condense or Swim to refill.</Muelsyse_WaterLowMessage>
+  <Muelsyse_WaterDryMessage>{0} is out of water. Use Condense to refill, even on dry land.</Muelsyse_WaterDryMessage>
   <Muelsyse_WaterClone_CannotDraftHere>This flowing shape cannot be drafted here. Swarm shapes need Muelsyse on the same map.</Muelsyse_WaterClone_CannotDraftHere>
   <Muelsyse_WaterClone_CaravanSection>Flowing shapes</Muelsyse_WaterClone_CaravanSection>
   <Muelsyse_CopySkills_InvalidTarget>Choose a friendly pawn with skills on this map.</Muelsyse_CopySkills_InvalidTarget>
@@ -48,10 +46,10 @@
   <Muelsyse_VisitorReject>Politely decline</Muelsyse_VisitorReject>
   <Muelsyse_VisitorJoined>Muelsyse has joined the colony.</Muelsyse_VisitorJoined>
   <Muelsyse_VisitorMissing>Could not add the visitor: missing {DEF}, or no usable map.</Muelsyse_VisitorMissing>
-  <Muelsyse_HydroDrain>Loses {0} per day on its own</Muelsyse_HydroDrain>
+  <Muelsyse_HydroDrain>Above 70, lose {0} per day in steps of 1 every 4.8 hours without water.</Muelsyse_HydroDrain>
   <Muelsyse_HydroRain>Gains {0} per day while it rains</Muelsyse_HydroRain>
   <Muelsyse_HydroSwim>Gains {0} per day while swimming or walking on water</Muelsyse_HydroSwim>
-  <Muelsyse_HydroEmpty>Out of water: movement speed x0.3, mood -20.</Muelsyse_HydroEmpty>
+  <Muelsyse_HydroEmpty>Dry   90% move speed, −6 mood.</Muelsyse_HydroEmpty>
   <Muelsyse_WaterClone_DisplayName>flowing shape</Muelsyse_WaterClone_DisplayName>
   <Muelsyse_Summon_NoGene>Only a pawn with the fluid symbiosis gene can summon a flowing shape.</Muelsyse_Summon_NoGene>
   <Muelsyse_Summon_NoWater>Not enough water: {0} needed.</Muelsyse_Summon_NoWater>
@@ -73,4 +71,20 @@
   <Muelsyse_SummonWaterClone_ButtonLabel>Summon</Muelsyse_SummonWaterClone_ButtonLabel>
   <Muelsyse_SummonWaterCloneBurst_ButtonLabel>Swarm</Muelsyse_SummonWaterCloneBurst_ButtonLabel>
   <Muelsyse_NonEntropyAdaptation_ButtonLabel>Adaptation</Muelsyse_NonEntropyAdaptation_ButtonLabel>
+  <Muelsyse_AutoGoal>Automatic refill target   {0}</Muelsyse_AutoGoal>
+  <Muelsyse_AutoHint>Drag the gold marker to set a target. Set it to 0 for manual control. Muelsyse prefers nearby safe water and otherwise condenses dew.</Muelsyse_AutoHint>
+  <Muelsyse_AutoOff>Automatic refill off</Muelsyse_AutoOff>
+  <Muelsyse_AutoReserve>After topping up, wait for 5 water to evaporate before refilling again.</Muelsyse_AutoReserve>
+  <Muelsyse_DewBusy>Already condensing dew.</Muelsyse_DewBusy>
+  <Muelsyse_DewDanger>Move to a safe spot first.</Muelsyse_DewDanger>
+  <Muelsyse_DewDrafted>Undraft Muelsyse to condense dew.</Muelsyse_DewDrafted>
+  <Muelsyse_DewNeeds>Muelsyse needs to eat or rest first.</Muelsyse_DewNeeds>
+  <Muelsyse_DewUnavailable>Muelsyse cannot condense dew right now.</Muelsyse_DewUnavailable>
+  <Muelsyse_HydroCosts>Summon 25  ·  Swarm 70  ·  Both 95</Muelsyse_HydroCosts>
+  <Muelsyse_HydroDew>Condense   +{0} per hour on any terrain.</Muelsyse_HydroDew>
+  <Muelsyse_HydroLow>Low water. Use Condense to replenish it.</Muelsyse_HydroLow>
+  <Muelsyse_HydroStable>The reserve is stable.</Muelsyse_HydroStable>
+  <Muelsyse_HydroUntilGoal>Time to reach {0} water   {1}</Muelsyse_HydroUntilGoal>
+  <Muelsyse_HydroUntilStable>Time until the reserve settles at 70   {0}</Muelsyse_HydroUntilStable>
+  <Muelsyse_SourceDew>Condensing dew</Muelsyse_SourceDew>
 </LanguageData>

@@ -116,6 +116,8 @@ namespace Muelsyse
                 return MuelsyseExpression.Sleep;
             if (now < painUntil || Pawn.Downed || Pawn.health.hediffSet.PainTotal >= 0.35f)
                 return MuelsyseExpression.Pain;
+            if (WaterWork.Condensing(Pawn))
+                return MuelsyseExpression.BlinkClosed;
             if (now < focusUntil || WarmingUpStaffOrAbility())
                 return MuelsyseExpression.Focus;
 

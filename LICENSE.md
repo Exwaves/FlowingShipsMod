@@ -1,4 +1,4 @@
-# Source-available license · 0.7.2
+# Source-available license · 0.8
 
 [简体中文](#简体中文)
 

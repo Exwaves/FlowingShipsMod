@@ -32,4 +32,36 @@
       </targetParams>
     </verbProperties>
   </AbilityDef>
+  <JobDef>
+    <defName>Muelsyse_CondenseWater</defName>
+    <driverClass>Muelsyse.JobDriver_MuelsyseCondense</driverClass>
+    <reportString>condensing dew</reportString>
+    <playerInterruptible>true</playerInterruptible>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+    <neverShowWeapon>true</neverShowWeapon>
+  </JobDef>
+  <AbilityDef>
+    <defName>Muelsyse_Condense</defName>
+    <abilityClass>Muelsyse.Ability_MuelsyseCondense</abilityClass>
+    <jobDef>Muelsyse_CondenseWater</jobDef>
+    <label>condense</label>
+    <iconPath>UI/Icons/Muelsyse_Condense</iconPath>
+    <hostile>false</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <drawAimPie>false</drawAimPie>
+      <requireLineOfSight>false</requireLineOfSight>
+      <range>0</range>
+      <warmupTime>0</warmupTime>
+      <targetable>false</targetable>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+  </AbilityDef>
 </Defs>
